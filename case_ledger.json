@@ -1,0 +1,163 @@
+[
+  {
+    "id": "case-00006",
+    "created_at": "2026-06-10T08:37:44.392821+00:00",
+    "indicator_type": "UPI ID",
+    "indicator_value": "saivishnums123@okicici",
+    "scammer_alias": "upi_id::ecbf4962b8",
+    "associated_ip": null,
+    "confidence_score": 0.7100000000000001,
+    "is_linked": true,
+    "observation_state": "observed",
+    "source_reliability": 0.25,
+    "public_sources": {
+      "search": "DuckDuckGo HTML",
+      "ip_geo": null,
+      "metadata": [
+        {
+          "name": "DuckDuckGo HTML",
+          "kind": "search",
+          "reliability": 0.55,
+          "observed": "public_search"
+        },
+        {
+          "name": "ip-api.com",
+          "kind": "geolocation",
+          "reliability": 0.7,
+          "observed": "ip_enrichment"
+        }
+      ]
+    },
+    "source_hits": [],
+    "raw_indicators": {
+      "phone": [
+        "1781080664",
+        "179305595",
+        "8688077000"
+      ],
+      "crypto": [],
+      "ip": [],
+      "telegram": [],
+      "upi": [
+        "error-lite@duckduckgo",
+        "saivishnums123@okicici"
+      ],
+      "email": [
+        "error-lite@duckduckgo.com"
+      ],
+      "domain": [
+        "3e9bb2d23b2fe01532e94e4cb9319f21.jpg",
+        "497da5b698d36a13c9d059ac3e9c326f.jpg",
+        "6f52eb1c24278f8688077000fd58ff66.jpg",
+        "76da3ecb43375f23c472ea6d85105f17.jpg",
+        "8c7b50e1bef662d44b2ce5cb47a9824c.jpg",
+        "8fcbde260394d5c8e4f39f0fcb915bce.jpg",
+        "97bd8f2bf9b41ced1389bbf24ae1e4d9.jpg",
+        "anomaly.js",
+        "duckduckgo.com",
+        "efffeb1006456dc179305595ff776262.jpg",
+        "f59106a4d74a07ecb5924c9aab63dbf4.jpg",
+        "favicon.ico",
+        "l.304bf63bbd053ee46b28.css",
+        "lc.844e8ff9baa78da64b59.css",
+        "loose.dtd",
+        "www.w3.org"
+      ]
+    }
+  },
+  {
+    "id": "case-00005",
+    "created_at": "2026-06-10T07:25:38.920388+00:00",
+    "indicator_type": "UPI ID",
+    "indicator_value": "asdw",
+    "scammer_alias": "UPI_ID_asdw",
+    "associated_ip": "198.51.100.42",
+    "confidence_score": 0.005822044214639651,
+    "is_linked": false,
+    "observation_state": "observed",
+    "source_reliability": 0.6,
+    "public_sources": {
+      "search": "DuckDuckGo HTML",
+      "ip_geo": null,
+      "metadata": [
+        {
+          "name": "DuckDuckGo HTML",
+          "kind": "search",
+          "reliability": 0.55,
+          "observed": "public_search"
+        },
+        {
+          "name": "ip-api.com",
+          "kind": "geolocation",
+          "reliability": 0.7,
+          "observed": "ip_enrichment"
+        }
+      ]
+    },
+    "raw_indicators": {
+      "phone": [
+        "1781076338",
+        "19981125613098",
+        "7199883448",
+        "872178309"
+      ],
+      "crypto": [],
+      "ip": [],
+      "telegram": [
+        "@duckduckgo"
+      ],
+      "upi": [
+        "asdw",
+        "error-lite@duckduckgo"
+      ]
+    }
+  },
+  {
+    "id": "case-00004",
+    "created_at": "2026-06-10T07:23:01.339007+00:00",
+    "indicator_type": "Phone Number",
+    "indicator_value": "iuiioop",
+    "scammer_alias": "Phone_Number_ioop",
+    "associated_ip": "198.51.100.42",
+    "confidence_score": 0.9999999999806979,
+    "is_linked": true,
+    "observation_state": "inferred",
+    "source_reliability": 0.55,
+    "public_sources": {
+      "search": "DuckDuckGo HTML",
+      "ip_geo": null,
+      "metadata": [
+        {
+          "name": "DuckDuckGo HTML",
+          "kind": "search",
+          "reliability": 0.55,
+          "observed": "public_search"
+        },
+        {
+          "name": "ip-api.com",
+          "kind": "geolocation",
+          "reliability": 0.7,
+          "observed": "ip_enrichment"
+        }
+      ]
+    },
+    "raw_indicators": {
+      "phone": [
+        "064937920",
+        "1781076181",
+        "4037267752",
+        "532392021",
+        "626634707176368",
+        "987471843"
+      ],
+      "crypto": [],
+      "ip": [],
+      "telegram": [
+        "@duckduckgo"
+      ],
+      "upi": [
+        "error-lite@duckduckgo"
+      ]
+    }
+  }
+]

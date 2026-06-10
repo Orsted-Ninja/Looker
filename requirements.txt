@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+neo4j
+playwright
+scikit-learn
+numpy
+pydantic
+pydantic-settings
+requests
+joblib
+celery
