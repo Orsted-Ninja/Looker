@@ -180,7 +180,10 @@
                         <div class="label">Case Ledger</div>
                         <h2 class="mt-1 text-lg font-semibold">Recent Investigations</h2>
                     </div>
-                    <input id="caseFilter" class="field max-w-xs" placeholder="Filter cases" oninput="renderCases()">
+                    <div class="flex items-center gap-2">
+                        <input id="caseFilter" class="field max-w-xs" placeholder="Filter cases" oninput="renderCases()">
+                        <button class="btn btn-muted py-2 text-xs" onclick="exportSelectedCaseToMaltego()">Export Maltego</button>
+                    </div>
                 </div>
                 <div id="caseList" class="grid gap-2 md:grid-cols-2 2xl:grid-cols-4"></div>
             </section>
@@ -200,6 +203,7 @@
         let currentFeatureVector = [0, 0, 0];
         let lastResult = null;
         let caseCache = [];
+        let selectedCaseId = null;
         const API_BASE = "/api";
 
         window.addEventListener("DOMContentLoaded", () => {
@@ -307,6 +311,7 @@
         function loadCaseById(caseId) {
             const item = caseCache.find(caseItem => caseItem.id === caseId);
             if (!item) return;
+            selectedCaseId = caseId;
             document.getElementById("selectorType").value = item.indicator_type;
             document.getElementById("targetValue").value = item.indicator_value;
             renderEvidence(item);
@@ -367,6 +372,34 @@
                 </article>
             `);
             root.innerHTML = [...matchCards, ...sourceCards].join("") || `<div class="rounded border border-[#2d3742] bg-[#101419] p-3 text-sm text-[#8b98a7]">No source hits captured.</div>`;
+        }
+
+        async function exportSelectedCaseToMaltego() {
+            if (!selectedCaseId) {
+                setRunState("Select a case first.", "warn");
+                return;
+            }
+            try {
+                const response = await fetch(`${API_BASE}/maltego/export/${encodeURIComponent(selectedCaseId)}`, {
+                    headers: requestHeaders()
+                });
+                if (!response.ok) {
+                    throw new Error(await response.text() || response.statusText);
+                }
+                const xml = await response.text();
+                const blob = new Blob([xml], { type: "application/xml" });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = `${selectedCaseId}.xml`;
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                URL.revokeObjectURL(url);
+                setRunState(`Exported ${selectedCaseId} for Maltego.`, "success");
+            } catch (error) {
+                setRunState(`Maltego export failed: ${error.message}`, "warn");
+            }
         }
 
         function updateMap(extracted) {

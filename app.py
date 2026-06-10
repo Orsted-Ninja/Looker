@@ -1,4 +1,5 @@
 import asyncio
+import html
 import json
 import os
 import platform
@@ -13,7 +14,7 @@ import joblib
 import uvicorn
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, Response
 from neo4j import GraphDatabase
 from pydantic import BaseModel, Field
 from sklearn.linear_model import SGDClassifier
@@ -142,6 +143,12 @@ class FeedbackLoop(BaseModel):
     target_val: str | None = None
 
 
+class MaltegoTransformRequest(BaseModel):
+    entity_type: str = Field(..., min_length=1)
+    value: str = Field(..., min_length=1)
+    limit: int = Field(10, ge=1, le=25)
+
+
 def _require_api_key(request: Request):
     if not API_KEY:
         return
@@ -248,18 +255,15 @@ def save_to_knowledge_graph(selector, value, entities):
                 value=value,
                 alias=entities["scammer_alias"],
             )
-            if entities.get("associated_ip"):
+            if entities.get("associated_email"):
                 session.run(
                     """
                     MATCH (s:Scammer {alias: $alias})
-                    MERGE (ip:IPAddress {ip: $ip})
-                    SET ip.lat = $lat, ip.lng = $lng
-                    MERGE (s)-[:OPERATES_FROM]->(ip)
+                    MERGE (email:EmailAddress {email: $email})
+                    MERGE (s)-[:USES_EMAIL]->(email)
                     """,
                     alias=entities["scammer_alias"],
-                    ip=entities["associated_ip"],
-                    lat=entities.get("latitude"),
-                    lng=entities.get("longitude"),
+                    email=entities["associated_email"],
                 )
     except Exception:
         _record_in_memory_graph(selector, value, entities)
@@ -274,10 +278,10 @@ def _record_in_memory_graph(selector, value, entities):
         GRAPH_STORE["nodes"][indicator_id] = {"data": {"id": indicator_id, "label": value, "type": "indicator"}}
 
         GRAPH_STORE["edges"].append({"data": {"source": scammer_id, "target": indicator_id, "label": "USES"}})
-        if entities.get("associated_ip"):
-            ip_id = f"ip::{entities['associated_ip']}"
-            GRAPH_STORE["nodes"][ip_id] = {"data": {"id": ip_id, "label": entities["associated_ip"], "type": "ip"}}
-            GRAPH_STORE["edges"].append({"data": {"source": scammer_id, "target": ip_id, "label": "HOSTS_FROM"}})
+        if entities.get("associated_email"):
+            email_id = f"email::{entities['associated_email']}"
+            GRAPH_STORE["nodes"][email_id] = {"data": {"id": email_id, "label": entities["associated_email"], "type": "email"}}
+            GRAPH_STORE["edges"].append({"data": {"source": scammer_id, "target": email_id, "label": "USES_EMAIL"}})
 
 
 def _record_case(query, extracted_data, ai_analysis):
@@ -287,7 +291,7 @@ def _record_case(query, extracted_data, ai_analysis):
         "indicator_type": query.selector,
         "indicator_value": query.value,
         "scammer_alias": extracted_data["scammer_alias"],
-        "associated_ip": extracted_data["associated_ip"],
+        "associated_email": extracted_data.get("associated_email"),
         "confidence_score": ai_analysis["confidence_score"],
         "is_linked": ai_analysis["is_linked_to_known_syndicates"],
         "observation_state": extracted_data.get("observation_state", "inferred"),
@@ -302,6 +306,128 @@ def _record_case(query, extracted_data, ai_analysis):
         _persist_case_ledger()
     _append_audit("case_created", case_entry)
     return case_entry
+
+
+def _maltego_entity_type(selector: str) -> str:
+    mapping = {
+        "phone number": "maltego.PhoneNumber",
+        "phone": "maltego.PhoneNumber",
+        "crypto wallet": "maltego.CryptoCurrencyAddress",
+        "crypto": "maltego.CryptoCurrencyAddress",
+        "telegram handle": "maltego.SocialNetwork",
+        "telegram": "maltego.SocialNetwork",
+        "ip address": "maltego.IPv4Address",
+        "ip": "maltego.IPv4Address",
+        "email": "maltego.EmailAddress",
+        "domain": "maltego.Domain",
+        "upi id": "maltego.Phrase",
+        "upi": "maltego.Phrase",
+    }
+    return mapping.get(selector.lower().strip(), "maltego.Phrase")
+
+
+def _maltego_xml_escape(value: str) -> str:
+    return html.escape(str(value), quote=True)
+
+
+def _build_maltego_response(query: MaltegoTransformRequest, extracted_data: dict, ai_analysis: dict) -> str:
+    entities = [
+        {
+            "type": _maltego_entity_type(query.entity_type),
+            "value": query.value,
+            "fields": {
+                "source": "Looker Threat Intel Platform",
+                "confidence": f"{ai_analysis.get('confidence_score', 0.0):.2f}",
+                "linked": str(ai_analysis.get("is_linked_to_known_syndicates", False)).lower(),
+            },
+        }
+    ]
+
+    for item in extracted_data.get("graph_elements", [])[: query.limit]:
+        data = item.get("data", {})
+        if "id" in data and data.get("id", "").startswith("subject::"):
+            continue
+        if "id" in data:
+            label = data.get("label") or data["id"]
+            entities.append(
+                {
+                    "type": _maltego_entity_type(str(data.get("type", "phrase"))),
+                    "value": label,
+                    "fields": {
+                        "source": "Looker Threat Intel Platform",
+                        "source_type": str(data.get("type", "")),
+                    },
+                }
+            )
+
+    xml_entities = []
+    for entity in entities:
+        additional_fields = "".join(
+            f'<Field Name="{_maltego_xml_escape(key)}">{_maltego_xml_escape(value)}</Field>'
+            for key, value in entity["fields"].items()
+        )
+        xml_entities.append(
+            f"""
+            <Entity Type="{_maltego_xml_escape(entity["type"])}">
+              <Value>{_maltego_xml_escape(entity["value"])}</Value>
+              <AdditionalFields>{additional_fields}</AdditionalFields>
+            </Entity>
+            """
+        )
+
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        "<MaltegoMessage>"
+        "<MaltegoTransformResponseMessage>"
+        "<Entities>"
+        + "".join(xml_entities)
+        + "</Entities>"
+        "</MaltegoTransformResponseMessage>"
+        "</MaltegoMessage>"
+    )
+
+
+def _build_case_maltego_export(case_item: dict) -> str:
+    root_value = str(case_item.get("indicator_value") or case_item.get("scammer_alias") or "unknown")
+    root_type = _maltego_entity_type(str(case_item.get("indicator_type") or "phrase"))
+    email_value = case_item.get("associated_email")
+    entities = [
+        {
+            "type": root_type,
+            "value": root_value,
+            "fields": {
+                "case_id": str(case_item.get("id", "")),
+                "confidence": f"{float(case_item.get('confidence_score', 0.0)):.2f}",
+                "linked": str(bool(case_item.get("is_linked"))).lower(),
+            },
+        }
+    ]
+    if email_value:
+        entities.append(
+            {
+                "type": "maltego.EmailAddress",
+                "value": email_value,
+                "fields": {
+                    "case_id": str(case_item.get("id", "")),
+                    "source": "Looker Threat Intel Platform",
+                },
+            }
+        )
+    xml_entities = []
+    for entity in entities:
+        additional_fields = "".join(
+            f'<Field Name="{_maltego_xml_escape(key)}">{_maltego_xml_escape(value)}</Field>'
+            for key, value in entity["fields"].items()
+        )
+        xml_entities.append(
+            f'<Entity Type="{_maltego_xml_escape(entity["type"])}"><Value>{_maltego_xml_escape(entity["value"])}</Value><AdditionalFields>{additional_fields}</AdditionalFields></Entity>'
+        )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        "<MaltegoMessage><MaltegoTransformResponseMessage><Entities>"
+        + "".join(xml_entities)
+        + "</Entities></MaltegoTransformResponseMessage></MaltegoMessage>"
+    )
 
 
 @app.middleware("http")
@@ -405,6 +531,17 @@ async def get_audit_log(request: Request):
         return []
 
 
+@app.get("/api/maltego/export/{case_id}")
+async def export_case_to_maltego(case_id: str, request: Request):
+    _require_api_key(request)
+    with CASE_LOCK:
+        case_item = next((item for item in CASE_LEDGER if item.get("id") == case_id), None)
+    if not case_item:
+        raise HTTPException(status_code=404, detail="Case not found")
+    _append_audit("maltego_export", {"case_id": case_id})
+    return Response(content=_build_case_maltego_export(case_item), media_type="application/xml")
+
+
 @app.post("/api/v1/looker/investigate")
 async def investigate_entity_v1(payload: TargetQuery, background_tasks: BackgroundTasks, request: Request):
     return await investigate_entity(payload, background_tasks, request)
@@ -418,6 +555,33 @@ async def train_system_feedback_v1(payload: FeedbackLoop, request: Request):
 @app.get("/api/v1/looker/network")
 async def get_graph_data_v1(request: Request):
     return await get_graph_data(request)
+
+
+@app.post("/api/maltego/transform")
+async def maltego_transform(payload: MaltegoTransformRequest, request: Request):
+    _require_api_key(request)
+    extracted_data = await ingest_and_analyze(payload.entity_type, payload.value)
+    is_linked, confidence, features, matched_cases = calculate_correlation(extracted_data)
+    response_xml = _build_maltego_response(
+        payload,
+        extracted_data,
+        {
+            "is_linked_to_known_syndicates": bool(is_linked),
+            "confidence_score": confidence,
+            "feature_vector": features,
+            "matched_cases": matched_cases,
+        },
+    )
+    _append_audit(
+        "maltego_transform",
+        {
+            "entity_type": payload.entity_type,
+            "value": payload.value,
+            "confidence_score": confidence,
+            "matched_cases": [item.get("case_id") for item in matched_cases],
+        },
+    )
+    return Response(content=response_xml, media_type="application/xml")
 
 
 @app.get("/", response_class=HTMLResponse)

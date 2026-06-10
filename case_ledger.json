@@ -1,5 +1,256 @@
 [
   {
+    "id": "case-00011",
+    "created_at": "2026-06-10T13:11:52.871391+00:00",
+    "indicator_type": "Phone Number",
+    "indicator_value": "+91 94965 63674",
+    "scammer_alias": "phone_number::7853f18e91",
+    "associated_email": "error-lite@duckduckgo.com",
+    "confidence_score": 0.8700000000000001,
+    "is_linked": true,
+    "observation_state": "inferred",
+    "source_reliability": 0.25,
+    "public_sources": {
+      "search": "DuckDuckGo HTML",
+      "metadata": [
+        {
+          "name": "DuckDuckGo HTML",
+          "kind": "search",
+          "reliability": 0.55,
+          "observed": "public_search"
+        },
+        {
+          "name": "ip-api.com",
+          "kind": "geolocation",
+          "reliability": 0.7,
+          "observed": "ip_enrichment"
+        }
+      ]
+    },
+    "source_hits": [],
+    "raw_indicators": {
+      "email": [
+        "error-lite@duckduckgo.com"
+      ]
+    }
+  },
+  {
+    "id": "case-00010",
+    "created_at": "2026-06-10T11:22:59.135880+00:00",
+    "indicator_type": "Phone Number",
+    "indicator_value": "9496563674",
+    "scammer_alias": "phone_number::10b8a48d94",
+    "associated_email": "error-lite@duckduckgo.com",
+    "confidence_score": 0.79,
+    "is_linked": true,
+    "observation_state": "inferred",
+    "source_reliability": 0.25,
+    "public_sources": {
+      "search": "DuckDuckGo HTML",
+      "metadata": [
+        {
+          "name": "DuckDuckGo HTML",
+          "kind": "search",
+          "reliability": 0.55,
+          "observed": "public_search"
+        },
+        {
+          "name": "ip-api.com",
+          "kind": "geolocation",
+          "reliability": 0.7,
+          "observed": "ip_enrichment"
+        }
+      ]
+    },
+    "source_hits": [],
+    "raw_indicators": {
+      "email": [
+        "error-lite@duckduckgo.com"
+      ]
+    }
+  },
+  {
+    "id": "case-00009",
+    "created_at": "2026-06-10T11:12:55.651227+00:00",
+    "indicator_type": "Phone Number",
+    "indicator_value": "9496563674",
+    "scammer_alias": "phone_number::10b8a48d94",
+    "associated_ip": null,
+    "confidence_score": 0.95,
+    "is_linked": true,
+    "observation_state": "observed",
+    "source_reliability": 0.25,
+    "public_sources": {
+      "search": "DuckDuckGo HTML",
+      "ip_geo": null,
+      "metadata": [
+        {
+          "name": "DuckDuckGo HTML",
+          "kind": "search",
+          "reliability": 0.55,
+          "observed": "public_search"
+        },
+        {
+          "name": "ip-api.com",
+          "kind": "geolocation",
+          "reliability": 0.7,
+          "observed": "ip_enrichment"
+        }
+      ]
+    },
+    "source_hits": [],
+    "raw_indicators": {
+      "phone": [
+        "05636-662760",
+        "1781089977",
+        "9496563674"
+      ],
+      "crypto": [],
+      "ip": [],
+      "telegram": [],
+      "upi": [
+        "error-lite@duckduckgo"
+      ],
+      "email": [
+        "error-lite@duckduckgo.com"
+      ],
+      "domain": [
+        "061fde48423ea9f3a2cdacd8d52485cf.jpg",
+        "11bddaf660289ab73f55016ac2a1fff9.jpg",
+        "343ef1fa222b6adb0fa83d9b12fa06b5.jpg",
+        "58bf6548953cd75254c1fa9a29d73ad7.jpg",
+        "662760a45171602e5ce0cd6752fc1364.jpg",
+        "6fff589422c10f9e9280285e4c9cce26.jpg",
+        "971c6b046b169127a5497883bd04b729.jpg",
+        "ab7b93b9aa7eb713713a5d5042f05636.jpg",
+        "anomaly.js",
+        "d5a961d033f90e780e18fcb1f687a2c8.jpg",
+        "duckduckgo.com",
+        "favicon.ico",
+        "l.304bf63bbd053ee46b28.css",
+        "lc.844e8ff9baa78da64b59.css",
+        "loose.dtd",
+        "www.w3.org"
+      ]
+    }
+  },
+  {
+    "id": "case-00008",
+    "created_at": "2026-06-10T10:51:03.383026+00:00",
+    "indicator_type": "Phone Number",
+    "indicator_value": "9746411100",
+    "scammer_alias": "phone_number::87e89b8595",
+    "associated_ip": null,
+    "confidence_score": 0.8700000000000001,
+    "is_linked": true,
+    "observation_state": "observed",
+    "source_reliability": 0.25,
+    "public_sources": {
+      "search": "DuckDuckGo HTML",
+      "ip_geo": null,
+      "metadata": [
+        {
+          "name": "DuckDuckGo HTML",
+          "kind": "search",
+          "reliability": 0.55,
+          "observed": "public_search"
+        },
+        {
+          "name": "ip-api.com",
+          "kind": "geolocation",
+          "reliability": 0.7,
+          "observed": "ip_enrichment"
+        }
+      ]
+    },
+    "source_hits": [],
+    "raw_indicators": {
+      "phone": [
+        "1781088665",
+        "4037267752",
+        "776-987471843",
+        "9746411100",
+        "987471843"
+      ],
+      "crypto": [],
+      "ip": [],
+      "telegram": [],
+      "upi": [
+        "error-lite@duckduckgo"
+      ],
+      "email": [
+        "error-lite@duckduckgo.com"
+      ],
+      "domain": [
+        "1f3c0cb17040422ec28492386a31d51f.jpg",
+        "26a75e4e52b21604b11ad4b0e3aca6df.jpg",
+        "4b1bcd3e8d605a88f8dd97684b98a659.jpg",
+        "7b1d4b7b60006d67420c5d0e62de542b.jpg",
+        "934fdfa0db39ab0a726a77299cba568f.jpg",
+        "987471843ddc0db1b4037267752a2fae.jpg",
+        "9ecc18457def5ef86e96b5b171b0b776.jpg",
+        "anomaly.js",
+        "cec01dda5431ff36ec6c2c2109de83e6.jpg",
+        "duckduckgo.com",
+        "f8def5d7f8a3e5486f88f602c0b4e4e7.jpg",
+        "favicon.ico",
+        "l.304bf63bbd053ee46b28.css",
+        "lc.844e8ff9baa78da64b59.css",
+        "loose.dtd",
+        "www.w3.org"
+      ]
+    }
+  },
+  {
+    "id": "case-00007",
+    "created_at": "2026-06-10T09:13:54.519562+00:00",
+    "indicator_type": "Phone Number",
+    "indicator_value": "9746411100",
+    "scammer_alias": "phone_number::87e89b8595",
+    "associated_ip": null,
+    "confidence_score": 0.63,
+    "is_linked": true,
+    "observation_state": "observed",
+    "source_reliability": 0.25,
+    "public_sources": {
+      "search": "DuckDuckGo HTML",
+      "ip_geo": null,
+      "metadata": [
+        {
+          "name": "DuckDuckGo HTML",
+          "kind": "search",
+          "reliability": 0.55,
+          "observed": "public_search"
+        },
+        {
+          "name": "ip-api.com",
+          "kind": "geolocation",
+          "reliability": 0.7,
+          "observed": "ip_enrichment"
+        }
+      ]
+    },
+    "source_hits": [],
+    "raw_indicators": {
+      "phone": [
+        "9746411100"
+      ],
+      "crypto": [],
+      "ip": [],
+      "telegram": [],
+      "upi": [],
+      "email": [],
+      "domain": [
+        "duckduckgo.com",
+        "favicon.ico",
+        "feedback.html",
+        "h.238c80a7d9b754cfcdd5.css",
+        "www.w3.org",
+        "xhtml1-transitional.dtd"
+      ]
+    }
+  },
+  {
     "id": "case-00006",
     "created_at": "2026-06-10T08:37:44.392821+00:00",
     "indicator_type": "UPI ID",
