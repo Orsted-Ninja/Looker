@@ -1,5 +1,83 @@
 [
   {
+    "id": "case-00005",
+    "created_at": "2026-06-11T05:26:32.381877+00:00",
+    "indicator_type": "Username",
+    "indicator_value": "sai_vishnu_m_s",
+    "scammer_alias": "username::39551a039e",
+    "associated_email": null,
+    "confidence_score": 1.0,
+    "is_linked": false,
+    "observation_state": "observed",
+    "source_reliability": 0.8,
+    "public_sources": {},
+    "source_hits": [
+      {
+        "title": "Source: whatsmyname::bandlab",
+        "snippet": "Claimed profile found on Bandlab: https://www.bandlab.com/api/v1.3/users/sai_vishnu_m_s",
+        "url": "https://www.bandlab.com/api/v1.3/users/sai_vishnu_m_s"
+      },
+      {
+        "title": "Source: whatsmyname::247ctf",
+        "snippet": "Claimed profile found on 247CTF: https://247ctf.com/progress/sai_vishnu_m_s",
+        "url": "https://247ctf.com/progress/sai_vishnu_m_s"
+      },
+      {
+        "title": "Source: whatsmyname::instagram (imginn)",
+        "snippet": "Claimed profile found on Instagram (Imginn): https://imginn.com/sai_vishnu_m_s/",
+        "url": "https://imginn.com/sai_vishnu_m_s/"
+      },
+      {
+        "title": "Source: whatsmyname::thegatewaypundit",
+        "snippet": "Claimed profile found on thegatewaypundit: https://www.thegatewaypundit.com/author/sai_vishnu_m_s/",
+        "url": "https://www.thegatewaypundit.com/author/sai_vishnu_m_s/"
+      },
+      {
+        "title": "Source: whatsmyname::youtube user2",
+        "snippet": "Claimed profile found on YouTube User2: https://www.youtube.com/@sai_vishnu_m_s",
+        "url": "https://www.youtube.com/@sai_vishnu_m_s"
+      }
+    ],
+    "collector_hits": [
+      {
+        "title": "Source: whatsmyname::bandlab",
+        "snippet": "Claimed profile found on Bandlab: https://www.bandlab.com/api/v1.3/users/sai_vishnu_m_s",
+        "url": "https://www.bandlab.com/api/v1.3/users/sai_vishnu_m_s"
+      },
+      {
+        "title": "Source: whatsmyname::247ctf",
+        "snippet": "Claimed profile found on 247CTF: https://247ctf.com/progress/sai_vishnu_m_s",
+        "url": "https://247ctf.com/progress/sai_vishnu_m_s"
+      },
+      {
+        "title": "Source: whatsmyname::instagram (imginn)",
+        "snippet": "Claimed profile found on Instagram (Imginn): https://imginn.com/sai_vishnu_m_s/",
+        "url": "https://imginn.com/sai_vishnu_m_s/"
+      },
+      {
+        "title": "Source: whatsmyname::thegatewaypundit",
+        "snippet": "Claimed profile found on thegatewaypundit: https://www.thegatewaypundit.com/author/sai_vishnu_m_s/",
+        "url": "https://www.thegatewaypundit.com/author/sai_vishnu_m_s/"
+      },
+      {
+        "title": "Source: whatsmyname::youtube user2",
+        "snippet": "Claimed profile found on YouTube User2: https://www.youtube.com/@sai_vishnu_m_s",
+        "url": "https://www.youtube.com/@sai_vishnu_m_s"
+      }
+    ],
+    "raw_indicators": {
+      "username": [
+        "sai_vishnu_m_s"
+      ],
+      "email": [],
+      "domain": [],
+      "phone": [],
+      "ip": [],
+      "upi": [],
+      "crypto": []
+    }
+  },
+  {
     "id": "case-00004",
     "created_at": "2026-06-11T04:35:19.151147+00:00",
     "indicator_type": "Username",
