@@ -10,16 +10,16 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <style>
         :root {
-            --bg: #101419;
-            --panel: #171d24;
-            --panel-2: #1d242c;
-            --line: #2d3742;
+            --bg: #0b0f13;
+            --panel: #11161d;
+            --panel-2: #161c24;
+            --line: #222c37;
             --text: #e6edf3;
             --muted: #8b98a7;
-            --blue: #4ea1ff;
-            --green: #3ddc97;
-            --amber: #f4b860;
-            --red: #ff6b6b;
+            --blue: #3b9cff;
+            --green: #2cc982;
+            --amber: #e0a34c;
+            --red: #e05c5c;
         }
         html, body { min-height: 100%; }
         body {
@@ -31,7 +31,8 @@
         .panel {
             background: var(--panel);
             border: 1px solid var(--line);
-            border-radius: 8px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
         }
         .label {
             color: var(--muted);
@@ -43,27 +44,29 @@
         .field {
             width: 100%;
             border: 1px solid var(--line);
-            border-radius: 6px;
-            background: #0f141a;
+            border-radius: 8px;
+            background: #090c10;
             color: var(--text);
-            padding: 11px 12px;
+            padding: 10px 12px;
             font-size: 14px;
             outline: none;
+            transition: border-color 0.15s ease;
         }
         .field:focus { border-color: var(--blue); }
         .btn {
-            border-radius: 6px;
+            border-radius: 8px;
             padding: 10px 12px;
             font-size: 14px;
             font-weight: 700;
-            transition: background .15s ease, border-color .15s ease;
+            transition: background .15s ease, border-color .15s ease, transform 0.1s ease;
         }
-        .btn-primary { background: var(--blue); color: #07111f; }
-        .btn-primary:hover { background: #76b8ff; }
-        .btn-muted { border: 1px solid var(--line); background: #131920; color: var(--text); }
-        .btn-muted:hover { background: #202832; }
-        #cy-canvas, #map-canvas { height: 520px; min-height: 420px; }
-        .leaflet-container { background: #111820; }
+        .btn:active { transform: scale(0.98); }
+        .btn-primary { background: var(--blue); color: #05080c; }
+        .btn-primary:hover { background: #5faeff; }
+        .btn-muted { border: 1px solid var(--line); background: #121820; color: var(--text); }
+        .btn-muted:hover { background: #1b2430; border-color: #314052; }
+        #cy-canvas, #map-canvas { height: 500px; min-height: 420px; }
+        .leaflet-container { background: #0b0f13; }
         .status-dot {
             display: inline-block;
             width: 8px;
@@ -74,124 +77,119 @@
     </style>
 </head>
 <body>
-    <header class="border-b border-[#2d3742] bg-[#111820]">
+    <header class="border-b border-[#222c37] bg-[#0c1116] sticky top-0 z-50 backdrop-blur-md bg-opacity-90">
         <div class="mx-auto flex max-w-[1700px] flex-wrap items-center justify-between gap-4 px-5 py-4">
             <div>
-                <div class="label">Police Cybersecurity Department</div>
-                <h1 class="mt-1 text-xl font-semibold">Looker Threat Intelligence Console</h1>
+                <div class="label">Cyber Investigation Division</div>
+                <h1 class="mt-1 text-xl font-bold tracking-tight bg-gradient-to-r from-blue-400 to-teal-400 bg-clip-text text-transparent">Looker OSINT Intelligence Hub</h1>
             </div>
             <div class="flex flex-wrap items-center gap-2 text-xs">
-                <span class="rounded border border-[#2d3742] bg-[#171d24] px-3 py-2"><span class="status-dot bg-[#3ddc97]"></span>OSINT</span>
-                <span class="rounded border border-[#2d3742] bg-[#171d24] px-3 py-2"><span class="status-dot bg-[#4ea1ff]"></span>Graph</span>
-                <span class="rounded border border-[#2d3742] bg-[#171d24] px-3 py-2"><span class="status-dot bg-[#f4b860]"></span>Human feedback</span>
+                <span class="rounded-full border border-[#222c37] bg-[#11161d] px-3.5 py-1.5 flex items-center"><span class="status-dot bg-[#2cc982]"></span>OSINT Ingest</span>
+                <span class="rounded-full border border-[#222c37] bg-[#11161d] px-3.5 py-1.5 flex items-center"><span class="status-dot bg-[#3b9cff]"></span>Neo4j Graph</span>
+                <span class="rounded-full border border-[#222c37] bg-[#11161d] px-3.5 py-1.5 flex items-center"><span class="status-dot bg-[#e0a34c]"></span>Entity Resolution</span>
             </div>
         </div>
     </header>
 
     <main class="mx-auto grid max-w-[1700px] gap-4 px-5 py-4 xl:grid-cols-[390px_1fr]">
+        <!-- Left Sidebar Controls -->
         <aside class="space-y-4">
+            <!-- Indicator Lookup Panel -->
             <section class="panel p-4">
                 <div class="mb-4 flex items-start justify-between gap-3">
                     <div>
-                        <div class="label">Investigation</div>
-                        <h2 class="mt-1 text-lg font-semibold">Indicator Lookup</h2>
+                        <div class="label">Lookup</div>
+                        <h2 class="mt-1 text-lg font-bold">Indicator Target</h2>
                     </div>
-                    <button class="btn btn-muted py-2 text-xs" onclick="loadCases()">Refresh</button>
+                    <button class="btn btn-muted py-1.5 px-3 text-xs" onclick="loadCases()">Refresh</button>
                 </div>
 
                 <div class="space-y-3">
                     <div>
                         <label class="label" for="apiKey">API key</label>
-                        <input id="apiKey" type="password" class="field mt-1" placeholder="Only needed when LOOKER_API_KEY is set">
+                        <input id="apiKey" type="password" class="field mt-1" placeholder="API key (x-api-key)">
                     </div>
                     <div>
                         <label class="label" for="selectorType">Indicator type</label>
                         <select id="selectorType" class="field mt-1">
-                            <option value="Phone Number">Phone Number</option>
-                            <option value="UPI ID">UPI ID</option>
-                            <option value="Crypto Wallet">Crypto Wallet</option>
-                            <option value="Telegram Handle">Telegram Handle</option>
-                            <option value="IP Address">IP Address</option>
+                            <option value="Username">Username</option>
                             <option value="Email">Email</option>
                             <option value="Domain">Domain</option>
+                            <option value="Phone">Phone Number</option>
                         </select>
                     </div>
                     <div>
                         <label class="label" for="targetValue">Value</label>
-                        <input id="targetValue" type="text" class="field mt-1" placeholder="Phone, UPI, wallet, handle, IP, email, domain">
+                        <input id="targetValue" type="text" class="field mt-1" placeholder="e.g. handle, email, domain, phone">
                     </div>
-                    <button class="btn btn-primary w-full" onclick="runInvestigation()">Run OSINT Correlation</button>
-                    <div id="runState" class="rounded border border-[#2d3742] bg-[#101419] p-3 text-sm text-[#8b98a7]">Idle. Submit an indicator to collect public-source evidence.</div>
+                    <button class="btn btn-primary w-full text-sm py-2.5 mt-1" onclick="runInvestigation()">Run Active OSINT Scans</button>
+                    <div id="runState" class="rounded-lg border border-[#222c37] bg-[#090c10] p-3 text-xs text-[#8b98a7] leading-relaxed">
+                        Ready. Submit an indicator to perform concurrent queries and write to Neo4j.
+                    </div>
                 </div>
             </section>
 
-            <section class="panel p-4">
-                <div class="mb-3 flex items-center justify-between">
-                    <div>
-                        <div class="label">Learning</div>
-                        <h2 class="mt-1 text-lg font-semibold">Analyst Feedback</h2>
-                    </div>
-                    <span id="confidencePill" class="rounded border border-[#2d3742] px-2 py-1 text-xs text-[#8b98a7]">No inference</span>
-                </div>
-                <div id="feedbackBox" class="hidden space-y-3">
-                    <div id="aiSummary" class="rounded border border-[#2d3742] bg-[#101419] p-3 text-sm"></div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button class="btn bg-[#3ddc97] text-[#07111f]" onclick="submitFeedback(1)">Validate Link</button>
-                        <button class="btn bg-[#ff6b6b] text-white" onclick="submitFeedback(0)">Reject Link</button>
-                    </div>
-                </div>
-                <p id="feedbackIdle" class="text-sm text-[#8b98a7]">Model updates only from analyst-labelled feedback. The graph updates after every investigation.</p>
-            </section>
-
+            <!-- Extracted Evidence Panel -->
             <section class="panel p-4">
                 <div class="label">Evidence</div>
-                <h2 class="mt-1 text-lg font-semibold">Extracted Signals</h2>
-                <div id="evidencePanel" class="mt-3 space-y-2 text-sm">
-                    <div class="rounded border border-[#2d3742] bg-[#101419] p-3 text-[#8b98a7]">No evidence loaded.</div>
+                <h2 class="mt-1 text-lg font-bold">Extracted Signals</h2>
+                <div id="evidencePanel" class="mt-3 space-y-2 text-xs">
+                    <div class="rounded-lg border border-[#222c37] bg-[#090c10] p-3 text-[#8b98a7]">No active observations.</div>
                 </div>
             </section>
         </aside>
 
+        <!-- Right Main Visualizers -->
         <section class="grid gap-4">
             <div class="grid gap-4 2xl:grid-cols-2">
-                <section class="panel p-4">
-                    <div class="mb-3 flex items-center justify-between">
+                <!-- Cytoscape Graph Visualizer -->
+                <section class="panel p-4 flex flex-col">
+                    <div class="mb-3 flex items-center justify-between flex-wrap gap-2">
                         <div>
-                            <div class="label">Network</div>
-                            <h2 class="mt-1 text-lg font-semibold">Entity Correlation Graph</h2>
+                            <div class="label">Graph DB</div>
+                            <h2 class="mt-1 text-lg font-bold">Resolution Network</h2>
                         </div>
-                        <button class="btn btn-muted py-2 text-xs" onclick="loadGraphData()">Reload Graph</button>
+                        <div class="flex items-center gap-2">
+                            <select id="graphFilter" class="field py-1 text-xs" style="width: auto; height: 32px;" onchange="applyGraphFilter()">
+                                <option value="all">Show All Links</option>
+                                <option value="raw">Raw Observations</option>
+                                <option value="inferred">Inferred Links</option>
+                            </select>
+                            <button class="btn btn-muted py-1 px-3 text-xs" style="height: 32px;" onclick="loadGraphData()">Reload</button>
+                        </div>
                     </div>
-                    <div id="cy-canvas" class="overflow-hidden rounded border border-[#2d3742]"></div>
+                    <div id="cy-canvas" class="overflow-hidden rounded-lg border border-[#222c37] flex-1"></div>
                 </section>
 
-                <section class="panel p-4">
+                <!-- Leaflet Geolocation Map -->
+                <section class="panel p-4 flex flex-col">
                     <div class="mb-3">
                         <div class="label">Geography</div>
-                        <h2 class="mt-1 text-lg font-semibold">Public IP Geolocation</h2>
+                        <h2 class="mt-1 text-lg font-bold">IP Mapping & Geolocation</h2>
                     </div>
-                    <div id="map-canvas" class="overflow-hidden rounded border border-[#2d3742]"></div>
+                    <div id="map-canvas" class="overflow-hidden rounded-lg border border-[#222c37] flex-1"></div>
                 </section>
             </div>
 
+            <!-- Case Ledger -->
             <section class="panel p-4">
-                <div class="mb-3 flex items-center justify-between gap-3">
+                <div class="mb-3 flex items-center justify-between gap-3 flex-wrap">
                     <div>
-                        <div class="label">Case Ledger</div>
-                        <h2 class="mt-1 text-lg font-semibold">Recent Investigations</h2>
+                        <div class="label">Historical Ledger</div>
+                        <h2 class="mt-1 text-lg font-bold">Recent Cases</h2>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <input id="caseFilter" class="field max-w-xs" placeholder="Filter cases" oninput="renderCases()">
-                        <button class="btn btn-muted py-2 text-xs" onclick="exportSelectedCaseToMaltego()">Export Maltego</button>
-                    </div>
+                    <input id="caseFilter" class="field max-w-xs" style="height: 32px; padding: 6px 12px; font-size: 12px;" placeholder="Search cases..." oninput="renderCases()">
                 </div>
                 <div id="caseList" class="grid gap-2 md:grid-cols-2 2xl:grid-cols-4"></div>
             </section>
 
+            <!-- Raw Search Hits / Proof -->
             <section class="panel p-4">
-                <div class="label">Source Hits</div>
-                <h2 class="mt-1 text-lg font-semibold">Public Search Evidence</h2>
-                <div id="sourceHits" class="mt-3 grid gap-2 lg:grid-cols-2"></div>
+                <div class="label">Sources</div>
+                <h2 class="mt-1 text-lg font-bold">Provenance & Search Proof</h2>
+                <div id="sourceHits" class="mt-3 grid gap-2 lg:grid-cols-2">
+                    <div class="text-xs text-[#8b98a7] p-1">No source hits found.</div>
+                </div>
             </section>
         </section>
     </main>
@@ -242,18 +240,46 @@
                 container: document.getElementById("cy-canvas"),
                 elements: [],
                 style: [
-                    { selector: "node", style: { "background-color": "#8b98a7", "label": "data(label)", "color": "#e6edf3", "font-size": "10px", "text-valign": "bottom", "text-margin-y": "7px", "text-wrap": "wrap", "text-max-width": "110px" } },
-                    { selector: "node[type='subject']", style: { "background-color": "#ff6b6b" } },
-                    { selector: "node[type='scammer']", style: { "background-color": "#ff6b6b" } },
-                    { selector: "node[type='phone']", style: { "background-color": "#4ea1ff" } },
-                    { selector: "node[type='telegram']", style: { "background-color": "#4ea1ff" } },
-                    { selector: "node[type='upi']", style: { "background-color": "#3ddc97" } },
-                    { selector: "node[type='crypto']", style: { "background-color": "#9b8cff" } },
-                    { selector: "node[type='email']", style: { "background-color": "#3ddc97" } },
-                    { selector: "node[type='domain']", style: { "background-color": "#f4b860" } },
-                    { selector: "node[type='ip']", style: { "background-color": "#f4b860", "color": "#101419" } },
-                    { selector: "node[type='geo']", style: { "background-color": "#3ddc97", "color": "#101419" } },
-                    { selector: "edge", style: { "width": 1.5, "line-color": "#56616f", "target-arrow-shape": "triangle", "target-arrow-color": "#56616f", "label": "data(label)", "font-size": "8px", "color": "#8b98a7", "curve-style": "bezier" } }
+                    // Node Styles
+                    { selector: "node", style: { "background-color": "#8b98a7", "label": "data(label)", "color": "#e6edf3", "font-size": "10px", "text-valign": "bottom", "text-margin-y": "7px", "text-wrap": "wrap", "text-max-width": "110px", "font-weight": "600" } },
+                    { selector: "node[type='subject']", style: { "background-color": "#e05c5c", "width": 30, "height": 30, "border-width": 2, "border-color": "#ff8c8c" } },
+                    { selector: "node[type='username']", style: { "background-color": "#3b9cff" } },
+                    { selector: "node[type='email']", style: { "background-color": "#2cc982" } },
+                    { selector: "node[type='domain']", style: { "background-color": "#e0a34c" } },
+                    { selector: "node[type='phone']", style: { "background-color": "#b88cff" } },
+                    { selector: "node[type='ip']", style: { "background-color": "#05080c", "border-width": 1.5, "border-color": "#e0a34c" } },
+                    { selector: "node[type='source']", style: { "background-color": "#4a596b", "width": 18, "height": 18 } },
+                    
+                    // Edge Styles (mapped to confidence & type)
+                    { 
+                        selector: "edge", 
+                        style: { 
+                            "width": "mapData(confidence, 0, 1, 1.2, 5.0)", 
+                            "opacity": "mapData(confidence, 0, 1, 0.4, 1.0)",
+                            "line-color": "#56616f", 
+                            "target-arrow-shape": "triangle", 
+                            "target-arrow-color": "#56616f", 
+                            "label": "data(label)", 
+                            "font-size": "8px", 
+                            "color": "#8b98a7", 
+                            "curve-style": "bezier" 
+                        } 
+                    },
+                    {
+                        selector: "edge[type='inferred']",
+                        style: {
+                            "line-style": "dashed",
+                            "line-dash-pattern": [5, 4],
+                            "line-color": "#8ea0b3",
+                            "target-arrow-color": "#8ea0b3"
+                        }
+                    },
+                    {
+                        selector: ".filtered-out",
+                        style: {
+                            "display": "none"
+                        }
+                    }
                 ],
                 layout: { name: "cose", animate: false }
             });
@@ -274,6 +300,7 @@
                 cy.elements().remove();
                 cy.add(elements);
                 cy.layout({ name: "cose", animate: false, fit: true, padding: 35 }).run();
+                applyGraphFilter();
             } catch (error) {
                 setRunState(`Graph load failed: ${error.message}`, "warn");
             }
@@ -293,17 +320,17 @@
             const list = document.getElementById("caseList");
             const cases = caseCache.filter(item => JSON.stringify(item).toLowerCase().includes(filter));
             if (!cases.length) {
-                list.innerHTML = `<div class="rounded border border-[#2d3742] bg-[#101419] p-3 text-sm text-[#8b98a7]">No matching cases.</div>`;
+                list.innerHTML = `<div class="rounded-lg border border-[#222c37] bg-[#090c10] p-3 text-xs text-[#8b98a7]">No matching cases.</div>`;
                 return;
             }
             list.innerHTML = cases.map(item => `
-                <button class="rounded border border-[#2d3742] bg-[#101419] p-3 text-left text-sm hover:border-[#4ea1ff]" onclick="loadCaseById('${escapeHtml(item.id)}')">
+                <button class="rounded-lg border border-[#222c37] bg-[#090c10] p-3 text-left text-xs hover:border-[#3b9cff]" onclick="loadCaseById('${escapeHtml(item.id)}')">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="font-semibold">${escapeHtml(item.id)}</span>
-                        <span class="${item.is_linked ? "text-[#3ddc97]" : "text-[#f4b860]"}">${item.is_linked ? "Linked" : "Review"}</span>
+                        <span class="font-bold text-[#e6edf3]">${escapeHtml(item.id)}</span>
+                        <span class="text-[#2cc982] font-semibold">Done</span>
                     </div>
-                    <div class="mt-2 text-[#e6edf3]">${escapeHtml(item.indicator_type)}: ${escapeHtml(item.indicator_value)}</div>
-                    <div class="mt-1 text-xs text-[#8b98a7]">${escapeHtml(item.observation_state || "inferred")} | ${((item.confidence_score || 0) * 100).toFixed(1)}%</div>
+                    <div class="mt-2 text-[#e6edf3] font-medium break-all">${escapeHtml(item.indicator_type)}: ${escapeHtml(item.indicator_value)}</div>
+                    <div class="mt-1 text-[10px] text-[#8b98a7]">${escapeHtml(item.observation_state || "inferred")}</div>
                 </button>
             `).join("");
         }
@@ -316,7 +343,6 @@
             document.getElementById("targetValue").value = item.indicator_value;
             renderEvidence(item);
             renderSources(item.source_hits || []);
-            setInference(`Loaded ${item.id}. Confidence ${((item.confidence_score || 0) * 100).toFixed(1)}%.`, item.observation_state || "review");
         }
 
         function setRunState(text, mode = "idle") {
@@ -325,81 +351,36 @@
             state.style.color = mode === "success" ? "var(--green)" : mode === "warn" ? "var(--amber)" : "var(--muted)";
         }
 
-        function setInference(text, state) {
-            document.getElementById("feedbackIdle").classList.add("hidden");
-            document.getElementById("feedbackBox").classList.remove("hidden");
-            document.getElementById("aiSummary").textContent = text;
-            const pill = document.getElementById("confidencePill");
-            pill.textContent = state;
-            pill.style.color = state === "observed" || state === "validated" ? "var(--green)" : "var(--amber)";
-        }
-
         function renderEvidence(data) {
             const raw = data.raw_indicators || {};
             const rows = [
                 ["Alias", data.scammer_alias || "n/a"],
-                ["Observation", data.observation_state || "n/a"],
-                ["Source Reliability", data.source_reliability !== undefined ? `${(data.source_reliability * 100).toFixed(0)}%` : "n/a"],
-                ["Associated IP", data.associated_ip || "not observed"],
+                ["Observation State", data.observation_state || "n/a"],
+                ["Provenance Reliability", data.source_reliability !== undefined ? `${(data.source_reliability * 100).toFixed(0)}%` : "n/a"],
                 ["Phones", (raw.phone || []).join(", ") || "none"],
-                ["UPI IDs", (raw.upi || []).join(", ") || "none"],
-                ["Telegram", (raw.telegram || []).join(", ") || "none"],
-                ["Wallets", (raw.crypto || []).join(", ") || "none"],
+                ["Domains", (raw.domain || []).join(", ") || "none"],
                 ["Emails", (raw.email || []).join(", ") || "none"],
-                ["Domains", (raw.domain || []).join(", ") || "none"]
+                ["Usernames", (raw.username || []).join(", ") || "none"],
+                ["IP Addresses", (raw.ip || []).join(", ") || "none"]
             ];
             document.getElementById("evidencePanel").innerHTML = rows.map(([key, value]) => `
-                <div class="rounded border border-[#2d3742] bg-[#101419] p-3">
-                    <div class="label">${escapeHtml(key)}</div>
-                    <div class="mt-1 break-words">${escapeHtml(value)}</div>
+                <div class="rounded-lg border border-[#222c37] bg-[#090c10] p-3">
+                    <div class="label text-[10px]">${escapeHtml(key)}</div>
+                    <div class="mt-1 break-words font-medium text-xs">${escapeHtml(value)}</div>
                 </div>
             `).join("");
         }
 
-        function renderSources(hits, matchedCases = []) {
+        function renderSources(hits) {
             const root = document.getElementById("sourceHits");
             const sourceCards = (hits || []).slice(0, 8).map(hit => `
-                <article class="rounded border border-[#2d3742] bg-[#101419] p-3 text-sm">
-                    <div class="font-semibold">${escapeHtml(hit.title || "Untitled result")}</div>
+                <article class="rounded-lg border border-[#222c37] bg-[#090c10] p-3 text-xs leading-relaxed">
+                    <div class="font-bold text-[#e6edf3]">${escapeHtml(hit.title || "Untitled result")}</div>
                     <p class="mt-1 text-[#8b98a7]">${escapeHtml(hit.snippet || "No snippet captured.")}</p>
-                    <div class="mt-2 break-words text-xs text-[#4ea1ff]">${escapeHtml(hit.url || "")}</div>
+                    <div class="mt-2 break-words text-[10px] text-[#3b9cff] font-medium">${escapeHtml(hit.url || "")}</div>
                 </article>
             `);
-            const matchCards = (matchedCases || []).map(match => `
-                <article class="rounded border border-[#3ddc97] bg-[#102019] p-3 text-sm">
-                    <div class="font-semibold text-[#3ddc97]">Ledger match: ${escapeHtml(match.case_id)}</div>
-                    <p class="mt-1 text-[#8b98a7]">${escapeHtml(match.indicator_type)}: ${escapeHtml(match.indicator_value)}</p>
-                </article>
-            `);
-            root.innerHTML = [...matchCards, ...sourceCards].join("") || `<div class="rounded border border-[#2d3742] bg-[#101419] p-3 text-sm text-[#8b98a7]">No source hits captured.</div>`;
-        }
-
-        async function exportSelectedCaseToMaltego() {
-            if (!selectedCaseId) {
-                setRunState("Select a case first.", "warn");
-                return;
-            }
-            try {
-                const response = await fetch(`${API_BASE}/maltego/export/${encodeURIComponent(selectedCaseId)}`, {
-                    headers: requestHeaders()
-                });
-                if (!response.ok) {
-                    throw new Error(await response.text() || response.statusText);
-                }
-                const xml = await response.text();
-                const blob = new Blob([xml], { type: "application/xml" });
-                const url = URL.createObjectURL(blob);
-                const link = document.createElement("a");
-                link.href = url;
-                link.download = `${selectedCaseId}.xml`;
-                document.body.appendChild(link);
-                link.click();
-                link.remove();
-                URL.revokeObjectURL(url);
-                setRunState(`Exported ${selectedCaseId} for Maltego.`, "success");
-            } catch (error) {
-                setRunState(`Maltego export failed: ${error.message}`, "warn");
-            }
+            root.innerHTML = sourceCards.join("") || `<div class="text-xs text-[#8b98a7] p-1">No source hits found.</div>`;
         }
 
         function updateMap(extracted) {
@@ -420,7 +401,7 @@
                 return;
             }
 
-            setRunState("Collecting public-source evidence and correlating with ledger...", "warn");
+            setRunState("Collecting public-source evidence and resolving correlation paths...", "warn");
             try {
                 const data = await apiFetch(`${API_BASE}/investigate`, {
                     method: "POST",
@@ -430,31 +411,36 @@
                 lastResult = data;
                 currentFeatureVector = data.ai_analysis.feature_vector;
                 const extracted = data.extracted_intelligence;
-                const confidence = (data.ai_analysis.confidence_score * 100).toFixed(1);
+                const confidence = (data.ai_analysis.confidence_score * 100).toFixed(0);
+                
                 renderEvidence(extracted);
-                renderSources(extracted.source_hits || [], data.ai_analysis.matched_cases || []);
+                renderSources(extracted.source_hits || []);
                 updateMap(extracted);
                 await loadGraphData();
                 await loadCases();
-                setInference(`Correlation confidence ${confidence}%. ${data.ai_analysis.model_note}`, extracted.observation_state || "review");
-                setRunState(`Investigation complete: ${extracted.observation_state || "review"} evidence, confidence ${confidence}%.`, "success");
+                setRunState(`Scan complete: ${extracted.observation_state || "review"} evidence found.`, "success");
             } catch (error) {
-                setRunState(`Investigation failed: ${error.message}`, "warn");
+                setRunState(`Scan failed: ${error.message}`, "warn");
             }
         }
 
-        async function submitFeedback(labelValue) {
-            if (!lastResult) return;
-            try {
-                await apiFetch(`${API_BASE}/train`, {
-                    method: "POST",
-                    headers: requestHeaders(),
-                    body: JSON.stringify({ feature_vector: currentFeatureVector, label: labelValue })
-                });
-                setInference(labelValue ? "Analyst validated this link. Model updated." : "Analyst rejected this link. Model updated.", labelValue ? "validated" : "rejected");
-            } catch (error) {
-                setRunState(`Feedback failed: ${error.message}`, "warn");
+        function applyGraphFilter() {
+            const val = document.getElementById("graphFilter").value;
+            cy.elements().removeClass("filtered-out");
+            
+            if (val === "raw") {
+                cy.edges("[type != 'raw']").addClass("filtered-out");
+            } else if (val === "inferred") {
+                cy.edges("[type != 'inferred']").addClass("filtered-out");
             }
+            
+            // Auto-hide isolated nodes to keep layout clean, except for target Subject
+            cy.nodes().forEach(node => {
+                const connectedEdges = node.connectedEdges().filter(edge => !edge.hasClass("filtered-out"));
+                if (connectedEdges.length === 0 && node.data("type") !== "subject") {
+                    node.addClass("filtered-out");
+                }
+            });
         }
     </script>
 </body>

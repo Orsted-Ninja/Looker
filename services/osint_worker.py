@@ -8,18 +8,25 @@ from typing import Dict, List, Optional
 import requests
 from celery import shared_task
 
+from collectors.username_collector import collect_username_hits, normalize_username, stable_subject_id
+
 
 INDICATOR_PATTERNS = {
     "email": re.compile(r"\b[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}\b"),
+    "username": re.compile(r"(?<![A-Za-z0-9_])@?[A-Za-z0-9_]{3,32}(?![A-Za-z0-9_])"),
 }
 
 SELECTOR_ALIASES = {
     "email": "email",
+    "username": "username",
+    "user name": "username",
+    "handle": "username",
 }
 
 SOURCE_METADATA = [
     {"name": "DuckDuckGo HTML", "kind": "search", "reliability": 0.55, "observed": "public_search"},
     {"name": "ip-api.com", "kind": "geolocation", "reliability": 0.7, "observed": "ip_enrichment"},
+    {"name": "WhatsMyName-style bundle", "kind": "username_enrichment", "reliability": 0.72, "observed": "username_lookup"},
 ]
 
 
@@ -82,6 +89,7 @@ def _extract_indicators(text: str) -> Dict[str, List[str]]:
     matches = {}
     for key, pattern in INDICATOR_PATTERNS.items():
         matches[key] = _dedupe(pattern.findall(text or ""))
+    matches["username"] = [item for item in matches.get("username", []) if not item.startswith("http")]
     return matches
 
 
@@ -133,10 +141,12 @@ def _source_reliability(selector_key: str, source_hits: List[dict], extracted: D
         score += min(0.35, 0.08 * len(source_hits))
     if any(extracted.values()):
         score += 0.25
+    if selector_key == "username" and source_hits:
+        score += 0.12
     return min(0.9, round(score, 2))
 
 
-def _build_graph(selector: str, value: str, alias: str, extracted: Dict[str, List[str]], geo: Optional[dict]) -> List[dict]:
+def _build_graph(selector: str, value: str, alias: str, extracted: Dict[str, List[str]], geo: Optional[dict], source_hits: List[dict]) -> List[dict]:
     root_id = f"subject::{alias}"
     indicator_id = f"indicator::{selector}::{value}"
     elements = [
@@ -150,30 +160,46 @@ def _build_graph(selector: str, value: str, alias: str, extracted: Dict[str, Lis
         elements.append({"data": {"id": node_id, "label": item, "type": "email"}})
         elements.append({"data": {"source": root_id, "target": node_id, "label": "HAS_EMAIL"}})
 
+    for hit in source_hits[:12]:
+        site_label = _clean_text(str(hit.get("site") or hit.get("title") or "source"))
+        site_id = f"source::{hashlib.sha256(site_label.encode('utf-8')).hexdigest()[:12]}"
+        elements.append({"data": {"id": site_id, "label": site_label, "type": "source"}})
+        elements.append({"data": {"source": root_id, "target": site_id, "label": "CHECKED_ON"}})
+
     return elements
 
 
 async def ingest_and_analyze(selector: str, value: str):
     selector_key = _normalize_selector(selector)
     normalized_value = _clean_text(value)
-    quoted_value = requests.utils.quote(f'"{normalized_value}" email')
-    query_url = f"https://html.duckduckgo.com/html/?q={quoted_value}"
     loop = asyncio.get_running_loop()
-
-    tasks = [loop.run_in_executor(None, _fetch_text, query_url)]
-
-    results = await asyncio.gather(*tasks, return_exceptions=True)
-    html = ""
     collection_errors = []
-    for result in results:
-        if isinstance(result, Exception):
-            collection_errors.append(str(result))
-        elif isinstance(result, str):
-            html = result
+    source_hits: List[dict] = []
 
-    source_hits = _parse_search_results(html)
-    evidence_text = " ".join([html] + [f"{hit.get('title', '')} {hit.get('snippet', '')}" for hit in source_hits])
-    extracted = _extract_indicators(evidence_text)
+    if selector_key == "username":
+        username = normalize_username(normalized_value)
+        source_hits = collect_username_hits(username)
+        extracted = {"email": [], "username": [username], "domain": [], "phone": [], "crypto": [], "ip": [], "telegram": [], "upi": []}
+        evidence_text = " ".join(
+            [username]
+            + [
+                f"{hit.get('site', '')} {hit.get('url', '')} {hit.get('status', '')} {hit.get('evidence', '')}"
+                for hit in source_hits
+            ]
+        )
+    else:
+        quoted_value = requests.utils.quote(f'"{normalized_value}" email')
+        query_url = f"https://html.duckduckgo.com/html/?q={quoted_value}"
+        results = await asyncio.gather(loop.run_in_executor(None, _fetch_text, query_url), return_exceptions=True)
+        html = ""
+        for result in results:
+            if isinstance(result, Exception):
+                collection_errors.append(str(result))
+            elif isinstance(result, str):
+                html = result
+        source_hits = _parse_search_results(html)
+        evidence_text = " ".join([html] + [f"{hit.get('title', '')} {hit.get('snippet', '')}" for hit in source_hits])
+        extracted = _extract_indicators(evidence_text)
 
     email_match = extracted["email"][0] if extracted["email"] else None
     observation_state = _classify_observation(selector_key, normalized_value, extracted, source_hits)
@@ -187,18 +213,20 @@ async def ingest_and_analyze(selector: str, value: str):
         "source_reliability": source_reliability,
         "scammer_alias": alias,
         "associated_email": email_match,
-        "shared_identifiers": extracted["email"],
+        "shared_identifiers": extracted.get("email", []) + extracted.get("username", []),
         "shared_contacts": [],
         "shared_infrastructure": [],
         "raw_indicators": extracted,
         "source_query": normalized_value,
         "collection_errors": collection_errors,
         "source_hits": source_hits,
+        "collector_hits": source_hits if selector_key == "username" else [],
         "public_sources": {
-            "search": "DuckDuckGo HTML" if html else None,
+            "search": "DuckDuckGo HTML" if selector_key != "username" else None,
+            "username_bundle": "whatsmyname_bundle" if selector_key == "username" and source_hits else None,
             "metadata": SOURCE_METADATA,
         },
-        "graph_elements": _build_graph(selector, normalized_value, alias, extracted, None),
+        "graph_elements": _build_graph(selector, normalized_value, alias, extracted, None, source_hits),
     }
 
 

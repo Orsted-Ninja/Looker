@@ -1,414 +1,750 @@
 [
   {
-    "id": "case-00011",
-    "created_at": "2026-06-10T13:11:52.871391+00:00",
-    "indicator_type": "Phone Number",
-    "indicator_value": "+91 94965 63674",
-    "scammer_alias": "phone_number::7853f18e91",
-    "associated_email": "error-lite@duckduckgo.com",
-    "confidence_score": 0.8700000000000001,
-    "is_linked": true,
-    "observation_state": "inferred",
-    "source_reliability": 0.25,
-    "public_sources": {
-      "search": "DuckDuckGo HTML",
-      "metadata": [
-        {
-          "name": "DuckDuckGo HTML",
-          "kind": "search",
-          "reliability": 0.55,
-          "observed": "public_search"
-        },
-        {
-          "name": "ip-api.com",
-          "kind": "geolocation",
-          "reliability": 0.7,
-          "observed": "ip_enrichment"
-        }
-      ]
-    },
-    "source_hits": [],
-    "raw_indicators": {
-      "email": [
-        "error-lite@duckduckgo.com"
-      ]
-    }
-  },
-  {
-    "id": "case-00010",
-    "created_at": "2026-06-10T11:22:59.135880+00:00",
-    "indicator_type": "Phone Number",
-    "indicator_value": "9496563674",
-    "scammer_alias": "phone_number::10b8a48d94",
-    "associated_email": "error-lite@duckduckgo.com",
-    "confidence_score": 0.79,
-    "is_linked": true,
-    "observation_state": "inferred",
-    "source_reliability": 0.25,
-    "public_sources": {
-      "search": "DuckDuckGo HTML",
-      "metadata": [
-        {
-          "name": "DuckDuckGo HTML",
-          "kind": "search",
-          "reliability": 0.55,
-          "observed": "public_search"
-        },
-        {
-          "name": "ip-api.com",
-          "kind": "geolocation",
-          "reliability": 0.7,
-          "observed": "ip_enrichment"
-        }
-      ]
-    },
-    "source_hits": [],
-    "raw_indicators": {
-      "email": [
-        "error-lite@duckduckgo.com"
-      ]
-    }
-  },
-  {
-    "id": "case-00009",
-    "created_at": "2026-06-10T11:12:55.651227+00:00",
-    "indicator_type": "Phone Number",
-    "indicator_value": "9496563674",
-    "scammer_alias": "phone_number::10b8a48d94",
-    "associated_ip": null,
-    "confidence_score": 0.95,
-    "is_linked": true,
-    "observation_state": "observed",
-    "source_reliability": 0.25,
-    "public_sources": {
-      "search": "DuckDuckGo HTML",
-      "ip_geo": null,
-      "metadata": [
-        {
-          "name": "DuckDuckGo HTML",
-          "kind": "search",
-          "reliability": 0.55,
-          "observed": "public_search"
-        },
-        {
-          "name": "ip-api.com",
-          "kind": "geolocation",
-          "reliability": 0.7,
-          "observed": "ip_enrichment"
-        }
-      ]
-    },
-    "source_hits": [],
-    "raw_indicators": {
-      "phone": [
-        "05636-662760",
-        "1781089977",
-        "9496563674"
-      ],
-      "crypto": [],
-      "ip": [],
-      "telegram": [],
-      "upi": [
-        "error-lite@duckduckgo"
-      ],
-      "email": [
-        "error-lite@duckduckgo.com"
-      ],
-      "domain": [
-        "061fde48423ea9f3a2cdacd8d52485cf.jpg",
-        "11bddaf660289ab73f55016ac2a1fff9.jpg",
-        "343ef1fa222b6adb0fa83d9b12fa06b5.jpg",
-        "58bf6548953cd75254c1fa9a29d73ad7.jpg",
-        "662760a45171602e5ce0cd6752fc1364.jpg",
-        "6fff589422c10f9e9280285e4c9cce26.jpg",
-        "971c6b046b169127a5497883bd04b729.jpg",
-        "ab7b93b9aa7eb713713a5d5042f05636.jpg",
-        "anomaly.js",
-        "d5a961d033f90e780e18fcb1f687a2c8.jpg",
-        "duckduckgo.com",
-        "favicon.ico",
-        "l.304bf63bbd053ee46b28.css",
-        "lc.844e8ff9baa78da64b59.css",
-        "loose.dtd",
-        "www.w3.org"
-      ]
-    }
-  },
-  {
-    "id": "case-00008",
-    "created_at": "2026-06-10T10:51:03.383026+00:00",
-    "indicator_type": "Phone Number",
-    "indicator_value": "9746411100",
-    "scammer_alias": "phone_number::87e89b8595",
-    "associated_ip": null,
-    "confidence_score": 0.8700000000000001,
-    "is_linked": true,
-    "observation_state": "observed",
-    "source_reliability": 0.25,
-    "public_sources": {
-      "search": "DuckDuckGo HTML",
-      "ip_geo": null,
-      "metadata": [
-        {
-          "name": "DuckDuckGo HTML",
-          "kind": "search",
-          "reliability": 0.55,
-          "observed": "public_search"
-        },
-        {
-          "name": "ip-api.com",
-          "kind": "geolocation",
-          "reliability": 0.7,
-          "observed": "ip_enrichment"
-        }
-      ]
-    },
-    "source_hits": [],
-    "raw_indicators": {
-      "phone": [
-        "1781088665",
-        "4037267752",
-        "776-987471843",
-        "9746411100",
-        "987471843"
-      ],
-      "crypto": [],
-      "ip": [],
-      "telegram": [],
-      "upi": [
-        "error-lite@duckduckgo"
-      ],
-      "email": [
-        "error-lite@duckduckgo.com"
-      ],
-      "domain": [
-        "1f3c0cb17040422ec28492386a31d51f.jpg",
-        "26a75e4e52b21604b11ad4b0e3aca6df.jpg",
-        "4b1bcd3e8d605a88f8dd97684b98a659.jpg",
-        "7b1d4b7b60006d67420c5d0e62de542b.jpg",
-        "934fdfa0db39ab0a726a77299cba568f.jpg",
-        "987471843ddc0db1b4037267752a2fae.jpg",
-        "9ecc18457def5ef86e96b5b171b0b776.jpg",
-        "anomaly.js",
-        "cec01dda5431ff36ec6c2c2109de83e6.jpg",
-        "duckduckgo.com",
-        "f8def5d7f8a3e5486f88f602c0b4e4e7.jpg",
-        "favicon.ico",
-        "l.304bf63bbd053ee46b28.css",
-        "lc.844e8ff9baa78da64b59.css",
-        "loose.dtd",
-        "www.w3.org"
-      ]
-    }
-  },
-  {
-    "id": "case-00007",
-    "created_at": "2026-06-10T09:13:54.519562+00:00",
-    "indicator_type": "Phone Number",
-    "indicator_value": "9746411100",
-    "scammer_alias": "phone_number::87e89b8595",
-    "associated_ip": null,
-    "confidence_score": 0.63,
-    "is_linked": true,
-    "observation_state": "observed",
-    "source_reliability": 0.25,
-    "public_sources": {
-      "search": "DuckDuckGo HTML",
-      "ip_geo": null,
-      "metadata": [
-        {
-          "name": "DuckDuckGo HTML",
-          "kind": "search",
-          "reliability": 0.55,
-          "observed": "public_search"
-        },
-        {
-          "name": "ip-api.com",
-          "kind": "geolocation",
-          "reliability": 0.7,
-          "observed": "ip_enrichment"
-        }
-      ]
-    },
-    "source_hits": [],
-    "raw_indicators": {
-      "phone": [
-        "9746411100"
-      ],
-      "crypto": [],
-      "ip": [],
-      "telegram": [],
-      "upi": [],
-      "email": [],
-      "domain": [
-        "duckduckgo.com",
-        "favicon.ico",
-        "feedback.html",
-        "h.238c80a7d9b754cfcdd5.css",
-        "www.w3.org",
-        "xhtml1-transitional.dtd"
-      ]
-    }
-  },
-  {
-    "id": "case-00006",
-    "created_at": "2026-06-10T08:37:44.392821+00:00",
-    "indicator_type": "UPI ID",
-    "indicator_value": "saivishnums123@okicici",
-    "scammer_alias": "upi_id::ecbf4962b8",
-    "associated_ip": null,
-    "confidence_score": 0.7100000000000001,
-    "is_linked": true,
-    "observation_state": "observed",
-    "source_reliability": 0.25,
-    "public_sources": {
-      "search": "DuckDuckGo HTML",
-      "ip_geo": null,
-      "metadata": [
-        {
-          "name": "DuckDuckGo HTML",
-          "kind": "search",
-          "reliability": 0.55,
-          "observed": "public_search"
-        },
-        {
-          "name": "ip-api.com",
-          "kind": "geolocation",
-          "reliability": 0.7,
-          "observed": "ip_enrichment"
-        }
-      ]
-    },
-    "source_hits": [],
-    "raw_indicators": {
-      "phone": [
-        "1781080664",
-        "179305595",
-        "8688077000"
-      ],
-      "crypto": [],
-      "ip": [],
-      "telegram": [],
-      "upi": [
-        "error-lite@duckduckgo",
-        "saivishnums123@okicici"
-      ],
-      "email": [
-        "error-lite@duckduckgo.com"
-      ],
-      "domain": [
-        "3e9bb2d23b2fe01532e94e4cb9319f21.jpg",
-        "497da5b698d36a13c9d059ac3e9c326f.jpg",
-        "6f52eb1c24278f8688077000fd58ff66.jpg",
-        "76da3ecb43375f23c472ea6d85105f17.jpg",
-        "8c7b50e1bef662d44b2ce5cb47a9824c.jpg",
-        "8fcbde260394d5c8e4f39f0fcb915bce.jpg",
-        "97bd8f2bf9b41ced1389bbf24ae1e4d9.jpg",
-        "anomaly.js",
-        "duckduckgo.com",
-        "efffeb1006456dc179305595ff776262.jpg",
-        "f59106a4d74a07ecb5924c9aab63dbf4.jpg",
-        "favicon.ico",
-        "l.304bf63bbd053ee46b28.css",
-        "lc.844e8ff9baa78da64b59.css",
-        "loose.dtd",
-        "www.w3.org"
-      ]
-    }
-  },
-  {
-    "id": "case-00005",
-    "created_at": "2026-06-10T07:25:38.920388+00:00",
-    "indicator_type": "UPI ID",
-    "indicator_value": "asdw",
-    "scammer_alias": "UPI_ID_asdw",
-    "associated_ip": "198.51.100.42",
-    "confidence_score": 0.005822044214639651,
+    "id": "case-00004",
+    "created_at": "2026-06-11T04:35:19.151147+00:00",
+    "indicator_type": "Username",
+    "indicator_value": "saivishnu",
+    "scammer_alias": "username::d8e4aa50e6",
+    "associated_email": null,
+    "confidence_score": 1.0,
     "is_linked": false,
     "observation_state": "observed",
-    "source_reliability": 0.6,
-    "public_sources": {
-      "search": "DuckDuckGo HTML",
-      "ip_geo": null,
-      "metadata": [
-        {
-          "name": "DuckDuckGo HTML",
-          "kind": "search",
-          "reliability": 0.55,
-          "observed": "public_search"
-        },
-        {
-          "name": "ip-api.com",
-          "kind": "geolocation",
-          "reliability": 0.7,
-          "observed": "ip_enrichment"
-        }
-      ]
-    },
+    "source_reliability": 0.8,
+    "public_sources": {},
+    "source_hits": [
+      {
+        "title": "Source: whatsmyname::blogspot",
+        "snippet": "Claimed profile found on Blogspot: http://saivishnu.blogspot.com",
+        "url": "http://saivishnu.blogspot.com"
+      },
+      {
+        "title": "Source: whatsmyname::bandlab",
+        "snippet": "Claimed profile found on Bandlab: https://www.bandlab.com/api/v1.3/users/saivishnu",
+        "url": "https://www.bandlab.com/api/v1.3/users/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::atcoder",
+        "snippet": "Claimed profile found on AtCoder: https://atcoder.jp/users/saivishnu",
+        "url": "https://atcoder.jp/users/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::bluesky 2",
+        "snippet": "Claimed profile found on Bluesky 2: https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=saivishnu.bsky.social",
+        "url": "https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=saivishnu.bsky.social"
+      },
+      {
+        "title": "Source: whatsmyname::247ctf",
+        "snippet": "Claimed profile found on 247CTF: https://247ctf.com/progress/saivishnu",
+        "url": "https://247ctf.com/progress/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::about.me",
+        "snippet": "Claimed profile found on about.me: https://about.me/saivishnu",
+        "url": "https://about.me/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::chess.com",
+        "snippet": "Claimed profile found on Chess.com: https://api.chess.com/pub/player/saivishnu",
+        "url": "https://api.chess.com/pub/player/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::codeforces",
+        "snippet": "Claimed profile found on Codeforces: https://codeforces.com/api/user.info?handles=saivishnu",
+        "url": "https://codeforces.com/api/user.info?handles=saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::codementor",
+        "snippet": "Claimed profile found on codementor: https://www.codementor.io/@saivishnu",
+        "url": "https://www.codementor.io/@saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::clubhouse",
+        "snippet": "Claimed profile found on Clubhouse: https://www.clubhouse.com/@saivishnu",
+        "url": "https://www.clubhouse.com/@saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::codechef",
+        "snippet": "Claimed profile found on CodeChef: https://www.codechef.com/users/saivishnu",
+        "url": "https://www.codechef.com/users/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::disqus",
+        "snippet": "Claimed profile found on Disqus: https://disqus.com/api/3.0/users/details?user=username:saivishnu&api_key=E8Uh5l5fHZ6gD8U3KycjAIAk46f68Zw7C6eW8WSjZvCLXebZ7p0r1yrYDrLilk2F",
+        "url": "https://disqus.com/api/3.0/users/details?user=username:saivishnu&api_key=E8Uh5l5fHZ6gD8U3KycjAIAk46f68Zw7C6eW8WSjZvCLXebZ7p0r1yrYDrLilk2F"
+      },
+      {
+        "title": "Source: whatsmyname::docker hub (user)",
+        "snippet": "Claimed profile found on Docker Hub (User): https://hub.docker.com/v2/users/saivishnu/",
+        "url": "https://hub.docker.com/v2/users/saivishnu/"
+      },
+      {
+        "title": "Source: whatsmyname::docker hub (organization)",
+        "snippet": "Claimed profile found on Docker Hub (Organization): https://hub.docker.com/v2/orgs/saivishnu/",
+        "url": "https://hub.docker.com/v2/orgs/saivishnu/"
+      },
+      {
+        "title": "Source: whatsmyname::etoro",
+        "snippet": "Claimed profile found on Etoro: https://www.etoro.com/api/logininfo/v1.1/users/saivishnu",
+        "url": "https://www.etoro.com/api/logininfo/v1.1/users/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::figma",
+        "snippet": "Claimed profile found on Figma: https://www.figma.com/api/profile/handle/saivishnu",
+        "url": "https://www.figma.com/api/profile/handle/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::flickr",
+        "snippet": "Claimed profile found on Flickr: https://www.flickr.com/photos/saivishnu/",
+        "url": "https://www.flickr.com/photos/saivishnu/"
+      },
+      {
+        "title": "Source: whatsmyname::flipboard",
+        "snippet": "Claimed profile found on Flipboard: https://flipboard.com/@saivishnu",
+        "url": "https://flipboard.com/@saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::freesound",
+        "snippet": "Claimed profile found on freesound: https://freesound.org/people/saivishnu/section/stats/?ajax=1",
+        "url": "https://freesound.org/people/saivishnu/section/stats/?ajax=1"
+      },
+      {
+        "title": "Source: whatsmyname::geeksforgeeks",
+        "snippet": "Claimed profile found on GeeksForGeeks: https://authapi.geeksforgeeks.org/api-get/user-profile-info/?handle=saivishnu",
+        "url": "https://authapi.geeksforgeeks.org/api-get/user-profile-info/?handle=saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::geocaching",
+        "snippet": "Claimed profile found on Geocaching: https://www.geocaching.com/p/?u=saivishnu",
+        "url": "https://www.geocaching.com/p/?u=saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::github (user)",
+        "snippet": "Claimed profile found on GitHub (User): https://api.github.com/users/saivishnu",
+        "url": "https://api.github.com/users/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::gog",
+        "snippet": "Claimed profile found on GOG: https://www.gog.com/u/saivishnu",
+        "url": "https://www.gog.com/u/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::huggingface",
+        "snippet": "Claimed profile found on HuggingFace: https://huggingface.co/saivishnu",
+        "url": "https://huggingface.co/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::hackerrank",
+        "snippet": "Claimed profile found on HackerRank: https://www.hackerrank.com/rest/contests/master/hackers/saivishnu/profile",
+        "url": "https://www.hackerrank.com/rest/contests/master/hackers/saivishnu/profile"
+      },
+      {
+        "title": "Source: whatsmyname::genius (user)",
+        "snippet": "Claimed profile found on Genius (User): https://genius.com/saivishnu",
+        "url": "https://genius.com/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::hubpages",
+        "snippet": "Claimed profile found on HubPages: https://hubpages.com/@saivishnu",
+        "url": "https://hubpages.com/@saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::imgur",
+        "snippet": "Claimed profile found on Imgur: https://api.imgur.com/account/v1/accounts/saivishnu?client_id=546c25a59c58ad7",
+        "url": "https://api.imgur.com/account/v1/accounts/saivishnu?client_id=546c25a59c58ad7"
+      },
+      {
+        "title": "Source: whatsmyname::houzz",
+        "snippet": "Claimed profile found on Houzz: https://www.houzz.com/user/saivishnu",
+        "url": "https://www.houzz.com/user/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::instagram (imginn)",
+        "snippet": "Claimed profile found on Instagram (Imginn): https://imginn.com/saivishnu/",
+        "url": "https://imginn.com/saivishnu/"
+      },
+      {
+        "title": "Source: whatsmyname::instructables",
+        "snippet": "Claimed profile found on Instructables: https://www.instructables.com/json-api/showAuthorExists?screenName=saivishnu",
+        "url": "https://www.instructables.com/json-api/showAuthorExists?screenName=saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::kick",
+        "snippet": "Claimed profile found on Kick: https://kick.com/api/v2/channels/saivishnu",
+        "url": "https://kick.com/api/v2/channels/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::letterboxd",
+        "snippet": "Claimed profile found on Letterboxd: https://letterboxd.com/saivishnu/",
+        "url": "https://letterboxd.com/saivishnu/"
+      },
+      {
+        "title": "Source: whatsmyname::livejournal",
+        "snippet": "Claimed profile found on Livejournal: https://saivishnu.livejournal.com",
+        "url": "https://saivishnu.livejournal.com"
+      },
+      {
+        "title": "Source: whatsmyname::linktree",
+        "snippet": "Claimed profile found on Linktree: https://linktr.ee/saivishnu",
+        "url": "https://linktr.ee/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::mixcloud",
+        "snippet": "Claimed profile found on Mixcloud: https://api.mixcloud.com/saivishnu/",
+        "url": "https://api.mixcloud.com/saivishnu/"
+      },
+      {
+        "title": "Source: whatsmyname::monkeytype",
+        "snippet": "Claimed profile found on Monkeytype: https://api.monkeytype.com/users/saivishnu/profile",
+        "url": "https://api.monkeytype.com/users/saivishnu/profile"
+      },
+      {
+        "title": "Source: whatsmyname::myanimelist",
+        "snippet": "Claimed profile found on MyAnimeList: https://myanimelist.net/profile/saivishnu",
+        "url": "https://myanimelist.net/profile/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::pastebin",
+        "snippet": "Claimed profile found on Pastebin: https://pastebin.com/u/saivishnu",
+        "url": "https://pastebin.com/u/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::pinterest",
+        "snippet": "Claimed profile found on Pinterest: https://www.pinterest.com/saivishnu/",
+        "url": "https://www.pinterest.com/saivishnu/"
+      },
+      {
+        "title": "Source: whatsmyname::periscope",
+        "snippet": "Claimed profile found on Periscope: https://www.periscope.tv/saivishnu",
+        "url": "https://www.periscope.tv/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::poshmark",
+        "snippet": "Claimed profile found on Poshmark: https://poshmark.com/closet/saivishnu",
+        "url": "https://poshmark.com/closet/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::soundcloud",
+        "snippet": "Claimed profile found on SoundCloud: https://soundcloud.com/saivishnu",
+        "url": "https://soundcloud.com/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::streamlabs",
+        "snippet": "Claimed profile found on StreamLabs: https://streamlabs.com/api/v6/user/saivishnu",
+        "url": "https://streamlabs.com/api/v6/user/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::tenor",
+        "snippet": "Claimed profile found on Tenor: https://tenor.com/users/saivishnu",
+        "url": "https://tenor.com/users/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::trello",
+        "snippet": "Claimed profile found on Trello: https://trello.com/1/Members/saivishnu",
+        "url": "https://trello.com/1/Members/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::thegatewaypundit",
+        "snippet": "Claimed profile found on thegatewaypundit: https://www.thegatewaypundit.com/author/saivishnu/",
+        "url": "https://www.thegatewaypundit.com/author/saivishnu/"
+      },
+      {
+        "title": "Source: whatsmyname::twitch",
+        "snippet": "Claimed profile found on Twitch: https://twitchtracker.com/saivishnu",
+        "url": "https://twitchtracker.com/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::weebly",
+        "snippet": "Claimed profile found on weebly: https://saivishnu.weebly.com/",
+        "url": "https://saivishnu.weebly.com/"
+      },
+      {
+        "title": "Source: whatsmyname::wordpress.com (public)",
+        "snippet": "Claimed profile found on WordPress.com (Public): https://public-api.wordpress.com/rest/v1.1/sites/saivishnu.wordpress.com",
+        "url": "https://public-api.wordpress.com/rest/v1.1/sites/saivishnu.wordpress.com"
+      },
+      {
+        "title": "Source: whatsmyname::youtube user",
+        "snippet": "Claimed profile found on YouTube User: https://www.youtube.com/user/saivishnu/about",
+        "url": "https://www.youtube.com/user/saivishnu/about"
+      },
+      {
+        "title": "Source: whatsmyname::youtube user2",
+        "snippet": "Claimed profile found on YouTube User2: https://www.youtube.com/@saivishnu",
+        "url": "https://www.youtube.com/@saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::zomato",
+        "snippet": "Claimed profile found on Zomato: https://www.zomato.com/saivishnu/reviews",
+        "url": "https://www.zomato.com/saivishnu/reviews"
+      }
+    ],
+    "collector_hits": [
+      {
+        "title": "Source: whatsmyname::blogspot",
+        "snippet": "Claimed profile found on Blogspot: http://saivishnu.blogspot.com",
+        "url": "http://saivishnu.blogspot.com"
+      },
+      {
+        "title": "Source: whatsmyname::bandlab",
+        "snippet": "Claimed profile found on Bandlab: https://www.bandlab.com/api/v1.3/users/saivishnu",
+        "url": "https://www.bandlab.com/api/v1.3/users/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::atcoder",
+        "snippet": "Claimed profile found on AtCoder: https://atcoder.jp/users/saivishnu",
+        "url": "https://atcoder.jp/users/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::bluesky 2",
+        "snippet": "Claimed profile found on Bluesky 2: https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=saivishnu.bsky.social",
+        "url": "https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=saivishnu.bsky.social"
+      },
+      {
+        "title": "Source: whatsmyname::247ctf",
+        "snippet": "Claimed profile found on 247CTF: https://247ctf.com/progress/saivishnu",
+        "url": "https://247ctf.com/progress/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::about.me",
+        "snippet": "Claimed profile found on about.me: https://about.me/saivishnu",
+        "url": "https://about.me/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::chess.com",
+        "snippet": "Claimed profile found on Chess.com: https://api.chess.com/pub/player/saivishnu",
+        "url": "https://api.chess.com/pub/player/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::codeforces",
+        "snippet": "Claimed profile found on Codeforces: https://codeforces.com/api/user.info?handles=saivishnu",
+        "url": "https://codeforces.com/api/user.info?handles=saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::codementor",
+        "snippet": "Claimed profile found on codementor: https://www.codementor.io/@saivishnu",
+        "url": "https://www.codementor.io/@saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::clubhouse",
+        "snippet": "Claimed profile found on Clubhouse: https://www.clubhouse.com/@saivishnu",
+        "url": "https://www.clubhouse.com/@saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::codechef",
+        "snippet": "Claimed profile found on CodeChef: https://www.codechef.com/users/saivishnu",
+        "url": "https://www.codechef.com/users/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::disqus",
+        "snippet": "Claimed profile found on Disqus: https://disqus.com/api/3.0/users/details?user=username:saivishnu&api_key=E8Uh5l5fHZ6gD8U3KycjAIAk46f68Zw7C6eW8WSjZvCLXebZ7p0r1yrYDrLilk2F",
+        "url": "https://disqus.com/api/3.0/users/details?user=username:saivishnu&api_key=E8Uh5l5fHZ6gD8U3KycjAIAk46f68Zw7C6eW8WSjZvCLXebZ7p0r1yrYDrLilk2F"
+      },
+      {
+        "title": "Source: whatsmyname::docker hub (user)",
+        "snippet": "Claimed profile found on Docker Hub (User): https://hub.docker.com/v2/users/saivishnu/",
+        "url": "https://hub.docker.com/v2/users/saivishnu/"
+      },
+      {
+        "title": "Source: whatsmyname::docker hub (organization)",
+        "snippet": "Claimed profile found on Docker Hub (Organization): https://hub.docker.com/v2/orgs/saivishnu/",
+        "url": "https://hub.docker.com/v2/orgs/saivishnu/"
+      },
+      {
+        "title": "Source: whatsmyname::etoro",
+        "snippet": "Claimed profile found on Etoro: https://www.etoro.com/api/logininfo/v1.1/users/saivishnu",
+        "url": "https://www.etoro.com/api/logininfo/v1.1/users/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::figma",
+        "snippet": "Claimed profile found on Figma: https://www.figma.com/api/profile/handle/saivishnu",
+        "url": "https://www.figma.com/api/profile/handle/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::flickr",
+        "snippet": "Claimed profile found on Flickr: https://www.flickr.com/photos/saivishnu/",
+        "url": "https://www.flickr.com/photos/saivishnu/"
+      },
+      {
+        "title": "Source: whatsmyname::flipboard",
+        "snippet": "Claimed profile found on Flipboard: https://flipboard.com/@saivishnu",
+        "url": "https://flipboard.com/@saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::freesound",
+        "snippet": "Claimed profile found on freesound: https://freesound.org/people/saivishnu/section/stats/?ajax=1",
+        "url": "https://freesound.org/people/saivishnu/section/stats/?ajax=1"
+      },
+      {
+        "title": "Source: whatsmyname::geeksforgeeks",
+        "snippet": "Claimed profile found on GeeksForGeeks: https://authapi.geeksforgeeks.org/api-get/user-profile-info/?handle=saivishnu",
+        "url": "https://authapi.geeksforgeeks.org/api-get/user-profile-info/?handle=saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::geocaching",
+        "snippet": "Claimed profile found on Geocaching: https://www.geocaching.com/p/?u=saivishnu",
+        "url": "https://www.geocaching.com/p/?u=saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::github (user)",
+        "snippet": "Claimed profile found on GitHub (User): https://api.github.com/users/saivishnu",
+        "url": "https://api.github.com/users/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::gog",
+        "snippet": "Claimed profile found on GOG: https://www.gog.com/u/saivishnu",
+        "url": "https://www.gog.com/u/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::huggingface",
+        "snippet": "Claimed profile found on HuggingFace: https://huggingface.co/saivishnu",
+        "url": "https://huggingface.co/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::hackerrank",
+        "snippet": "Claimed profile found on HackerRank: https://www.hackerrank.com/rest/contests/master/hackers/saivishnu/profile",
+        "url": "https://www.hackerrank.com/rest/contests/master/hackers/saivishnu/profile"
+      },
+      {
+        "title": "Source: whatsmyname::genius (user)",
+        "snippet": "Claimed profile found on Genius (User): https://genius.com/saivishnu",
+        "url": "https://genius.com/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::hubpages",
+        "snippet": "Claimed profile found on HubPages: https://hubpages.com/@saivishnu",
+        "url": "https://hubpages.com/@saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::imgur",
+        "snippet": "Claimed profile found on Imgur: https://api.imgur.com/account/v1/accounts/saivishnu?client_id=546c25a59c58ad7",
+        "url": "https://api.imgur.com/account/v1/accounts/saivishnu?client_id=546c25a59c58ad7"
+      },
+      {
+        "title": "Source: whatsmyname::houzz",
+        "snippet": "Claimed profile found on Houzz: https://www.houzz.com/user/saivishnu",
+        "url": "https://www.houzz.com/user/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::instagram (imginn)",
+        "snippet": "Claimed profile found on Instagram (Imginn): https://imginn.com/saivishnu/",
+        "url": "https://imginn.com/saivishnu/"
+      },
+      {
+        "title": "Source: whatsmyname::instructables",
+        "snippet": "Claimed profile found on Instructables: https://www.instructables.com/json-api/showAuthorExists?screenName=saivishnu",
+        "url": "https://www.instructables.com/json-api/showAuthorExists?screenName=saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::kick",
+        "snippet": "Claimed profile found on Kick: https://kick.com/api/v2/channels/saivishnu",
+        "url": "https://kick.com/api/v2/channels/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::letterboxd",
+        "snippet": "Claimed profile found on Letterboxd: https://letterboxd.com/saivishnu/",
+        "url": "https://letterboxd.com/saivishnu/"
+      },
+      {
+        "title": "Source: whatsmyname::livejournal",
+        "snippet": "Claimed profile found on Livejournal: https://saivishnu.livejournal.com",
+        "url": "https://saivishnu.livejournal.com"
+      },
+      {
+        "title": "Source: whatsmyname::linktree",
+        "snippet": "Claimed profile found on Linktree: https://linktr.ee/saivishnu",
+        "url": "https://linktr.ee/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::mixcloud",
+        "snippet": "Claimed profile found on Mixcloud: https://api.mixcloud.com/saivishnu/",
+        "url": "https://api.mixcloud.com/saivishnu/"
+      },
+      {
+        "title": "Source: whatsmyname::monkeytype",
+        "snippet": "Claimed profile found on Monkeytype: https://api.monkeytype.com/users/saivishnu/profile",
+        "url": "https://api.monkeytype.com/users/saivishnu/profile"
+      },
+      {
+        "title": "Source: whatsmyname::myanimelist",
+        "snippet": "Claimed profile found on MyAnimeList: https://myanimelist.net/profile/saivishnu",
+        "url": "https://myanimelist.net/profile/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::pastebin",
+        "snippet": "Claimed profile found on Pastebin: https://pastebin.com/u/saivishnu",
+        "url": "https://pastebin.com/u/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::pinterest",
+        "snippet": "Claimed profile found on Pinterest: https://www.pinterest.com/saivishnu/",
+        "url": "https://www.pinterest.com/saivishnu/"
+      },
+      {
+        "title": "Source: whatsmyname::periscope",
+        "snippet": "Claimed profile found on Periscope: https://www.periscope.tv/saivishnu",
+        "url": "https://www.periscope.tv/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::poshmark",
+        "snippet": "Claimed profile found on Poshmark: https://poshmark.com/closet/saivishnu",
+        "url": "https://poshmark.com/closet/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::soundcloud",
+        "snippet": "Claimed profile found on SoundCloud: https://soundcloud.com/saivishnu",
+        "url": "https://soundcloud.com/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::streamlabs",
+        "snippet": "Claimed profile found on StreamLabs: https://streamlabs.com/api/v6/user/saivishnu",
+        "url": "https://streamlabs.com/api/v6/user/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::tenor",
+        "snippet": "Claimed profile found on Tenor: https://tenor.com/users/saivishnu",
+        "url": "https://tenor.com/users/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::trello",
+        "snippet": "Claimed profile found on Trello: https://trello.com/1/Members/saivishnu",
+        "url": "https://trello.com/1/Members/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::thegatewaypundit",
+        "snippet": "Claimed profile found on thegatewaypundit: https://www.thegatewaypundit.com/author/saivishnu/",
+        "url": "https://www.thegatewaypundit.com/author/saivishnu/"
+      },
+      {
+        "title": "Source: whatsmyname::twitch",
+        "snippet": "Claimed profile found on Twitch: https://twitchtracker.com/saivishnu",
+        "url": "https://twitchtracker.com/saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::weebly",
+        "snippet": "Claimed profile found on weebly: https://saivishnu.weebly.com/",
+        "url": "https://saivishnu.weebly.com/"
+      },
+      {
+        "title": "Source: whatsmyname::wordpress.com (public)",
+        "snippet": "Claimed profile found on WordPress.com (Public): https://public-api.wordpress.com/rest/v1.1/sites/saivishnu.wordpress.com",
+        "url": "https://public-api.wordpress.com/rest/v1.1/sites/saivishnu.wordpress.com"
+      },
+      {
+        "title": "Source: whatsmyname::youtube user",
+        "snippet": "Claimed profile found on YouTube User: https://www.youtube.com/user/saivishnu/about",
+        "url": "https://www.youtube.com/user/saivishnu/about"
+      },
+      {
+        "title": "Source: whatsmyname::youtube user2",
+        "snippet": "Claimed profile found on YouTube User2: https://www.youtube.com/@saivishnu",
+        "url": "https://www.youtube.com/@saivishnu"
+      },
+      {
+        "title": "Source: whatsmyname::zomato",
+        "snippet": "Claimed profile found on Zomato: https://www.zomato.com/saivishnu/reviews",
+        "url": "https://www.zomato.com/saivishnu/reviews"
+      }
+    ],
     "raw_indicators": {
-      "phone": [
-        "1781076338",
-        "19981125613098",
-        "7199883448",
-        "872178309"
+      "username": [
+        "saivishnu"
       ],
-      "crypto": [],
+      "email": [],
+      "domain": [],
+      "phone": [],
       "ip": [],
-      "telegram": [
-        "@duckduckgo"
-      ],
-      "upi": [
-        "asdw",
-        "error-lite@duckduckgo"
-      ]
+      "upi": [],
+      "crypto": []
     }
   },
   {
-    "id": "case-00004",
-    "created_at": "2026-06-10T07:23:01.339007+00:00",
-    "indicator_type": "Phone Number",
-    "indicator_value": "iuiioop",
-    "scammer_alias": "Phone_Number_ioop",
-    "associated_ip": "198.51.100.42",
-    "confidence_score": 0.9999999999806979,
-    "is_linked": true,
-    "observation_state": "inferred",
-    "source_reliability": 0.55,
-    "public_sources": {
-      "search": "DuckDuckGo HTML",
-      "ip_geo": null,
-      "metadata": [
-        {
-          "name": "DuckDuckGo HTML",
-          "kind": "search",
-          "reliability": 0.55,
-          "observed": "public_search"
-        },
-        {
-          "name": "ip-api.com",
-          "kind": "geolocation",
-          "reliability": 0.7,
-          "observed": "ip_enrichment"
-        }
-      ]
-    },
+    "id": "case-00003",
+    "created_at": "2026-06-10T20:49:59.281121+00:00",
+    "indicator_type": "Username",
+    "indicator_value": "dankquillius",
+    "scammer_alias": "username::79cbdb8ac8",
+    "associated_email": null,
+    "confidence_score": 1.0,
+    "is_linked": false,
+    "observation_state": "observed",
+    "source_reliability": 0.8,
+    "public_sources": {},
+    "source_hits": [
+      {
+        "title": "Source: whatsmyname::247ctf",
+        "snippet": "Claimed profile found on 247CTF: https://247ctf.com/progress/dankquillius",
+        "url": "https://247ctf.com/progress/dankquillius"
+      },
+      {
+        "title": "Source: whatsmyname::bandlab",
+        "snippet": "Claimed profile found on Bandlab: https://www.bandlab.com/api/v1.3/users/dankquillius",
+        "url": "https://www.bandlab.com/api/v1.3/users/dankquillius"
+      },
+      {
+        "title": "Source: whatsmyname::chess.com",
+        "snippet": "Claimed profile found on Chess.com: https://api.chess.com/pub/player/dankquillius",
+        "url": "https://api.chess.com/pub/player/dankquillius"
+      },
+      {
+        "title": "Source: whatsmyname::disqus",
+        "snippet": "Claimed profile found on Disqus: https://disqus.com/api/3.0/users/details?user=username:dankquillius&api_key=E8Uh5l5fHZ6gD8U3KycjAIAk46f68Zw7C6eW8WSjZvCLXebZ7p0r1yrYDrLilk2F",
+        "url": "https://disqus.com/api/3.0/users/details?user=username:dankquillius&api_key=E8Uh5l5fHZ6gD8U3KycjAIAk46f68Zw7C6eW8WSjZvCLXebZ7p0r1yrYDrLilk2F"
+      },
+      {
+        "title": "Source: whatsmyname::pinterest",
+        "snippet": "Claimed profile found on Pinterest: https://www.pinterest.com/dankquillius/",
+        "url": "https://www.pinterest.com/dankquillius/"
+      },
+      {
+        "title": "Source: whatsmyname::thegatewaypundit",
+        "snippet": "Claimed profile found on thegatewaypundit: https://www.thegatewaypundit.com/author/dankquillius/",
+        "url": "https://www.thegatewaypundit.com/author/dankquillius/"
+      },
+      {
+        "title": "Source: whatsmyname::twitch",
+        "snippet": "Claimed profile found on Twitch: https://twitchtracker.com/dankquillius",
+        "url": "https://twitchtracker.com/dankquillius"
+      },
+      {
+        "title": "Source: whatsmyname::youtube user2",
+        "snippet": "Claimed profile found on YouTube User2: https://www.youtube.com/@dankquillius",
+        "url": "https://www.youtube.com/@dankquillius"
+      },
+      {
+        "title": "Source: whatsmyname::xbox gamertag",
+        "snippet": "Claimed profile found on Xbox Gamertag: https://www.xboxgamertag.com/search/dankquillius",
+        "url": "https://www.xboxgamertag.com/search/dankquillius"
+      }
+    ],
+    "collector_hits": [
+      {
+        "title": "Source: whatsmyname::247ctf",
+        "snippet": "Claimed profile found on 247CTF: https://247ctf.com/progress/dankquillius",
+        "url": "https://247ctf.com/progress/dankquillius"
+      },
+      {
+        "title": "Source: whatsmyname::bandlab",
+        "snippet": "Claimed profile found on Bandlab: https://www.bandlab.com/api/v1.3/users/dankquillius",
+        "url": "https://www.bandlab.com/api/v1.3/users/dankquillius"
+      },
+      {
+        "title": "Source: whatsmyname::chess.com",
+        "snippet": "Claimed profile found on Chess.com: https://api.chess.com/pub/player/dankquillius",
+        "url": "https://api.chess.com/pub/player/dankquillius"
+      },
+      {
+        "title": "Source: whatsmyname::disqus",
+        "snippet": "Claimed profile found on Disqus: https://disqus.com/api/3.0/users/details?user=username:dankquillius&api_key=E8Uh5l5fHZ6gD8U3KycjAIAk46f68Zw7C6eW8WSjZvCLXebZ7p0r1yrYDrLilk2F",
+        "url": "https://disqus.com/api/3.0/users/details?user=username:dankquillius&api_key=E8Uh5l5fHZ6gD8U3KycjAIAk46f68Zw7C6eW8WSjZvCLXebZ7p0r1yrYDrLilk2F"
+      },
+      {
+        "title": "Source: whatsmyname::pinterest",
+        "snippet": "Claimed profile found on Pinterest: https://www.pinterest.com/dankquillius/",
+        "url": "https://www.pinterest.com/dankquillius/"
+      },
+      {
+        "title": "Source: whatsmyname::thegatewaypundit",
+        "snippet": "Claimed profile found on thegatewaypundit: https://www.thegatewaypundit.com/author/dankquillius/",
+        "url": "https://www.thegatewaypundit.com/author/dankquillius/"
+      },
+      {
+        "title": "Source: whatsmyname::twitch",
+        "snippet": "Claimed profile found on Twitch: https://twitchtracker.com/dankquillius",
+        "url": "https://twitchtracker.com/dankquillius"
+      },
+      {
+        "title": "Source: whatsmyname::youtube user2",
+        "snippet": "Claimed profile found on YouTube User2: https://www.youtube.com/@dankquillius",
+        "url": "https://www.youtube.com/@dankquillius"
+      },
+      {
+        "title": "Source: whatsmyname::xbox gamertag",
+        "snippet": "Claimed profile found on Xbox Gamertag: https://www.xboxgamertag.com/search/dankquillius",
+        "url": "https://www.xboxgamertag.com/search/dankquillius"
+      }
+    ],
     "raw_indicators": {
-      "phone": [
-        "064937920",
-        "1781076181",
-        "4037267752",
-        "532392021",
-        "626634707176368",
-        "987471843"
+      "username": [
+        "dankquillius"
       ],
-      "crypto": [],
+      "email": [],
+      "domain": [],
+      "phone": [],
       "ip": [],
-      "telegram": [
-        "@duckduckgo"
+      "upi": [],
+      "crypto": []
+    }
+  },
+  {
+    "id": "case-00002",
+    "created_at": "2026-06-10T20:26:06.685487+00:00",
+    "indicator_type": "Username",
+    "indicator_value": "dankquillius",
+    "scammer_alias": "username::79cbdb8ac8",
+    "associated_email": null,
+    "confidence_score": 1.0,
+    "is_linked": false,
+    "observation_state": "observed",
+    "source_reliability": 0.8,
+    "public_sources": {},
+    "source_hits": [
+      {
+        "title": "Source: whatsmyname::disqus",
+        "snippet": "Claimed profile found on Disqus: https://disqus.com/api/3.0/users/details?user=username:dankquillius&api_key=E8Uh5l5fHZ6gD8U3KycjAIAk46f68Zw7C6eW8WSjZvCLXebZ7p0r1yrYDrLilk2F",
+        "url": "https://disqus.com/api/3.0/users/details?user=username:dankquillius&api_key=E8Uh5l5fHZ6gD8U3KycjAIAk46f68Zw7C6eW8WSjZvCLXebZ7p0r1yrYDrLilk2F"
+      },
+      {
+        "title": "Source: whatsmyname::pinterest",
+        "snippet": "Claimed profile found on Pinterest: https://www.pinterest.com/dankquillius/",
+        "url": "https://www.pinterest.com/dankquillius/"
+      }
+    ],
+    "collector_hits": [
+      {
+        "title": "Source: whatsmyname::disqus",
+        "snippet": "Claimed profile found on Disqus: https://disqus.com/api/3.0/users/details?user=username:dankquillius&api_key=E8Uh5l5fHZ6gD8U3KycjAIAk46f68Zw7C6eW8WSjZvCLXebZ7p0r1yrYDrLilk2F",
+        "url": "https://disqus.com/api/3.0/users/details?user=username:dankquillius&api_key=E8Uh5l5fHZ6gD8U3KycjAIAk46f68Zw7C6eW8WSjZvCLXebZ7p0r1yrYDrLilk2F"
+      },
+      {
+        "title": "Source: whatsmyname::pinterest",
+        "snippet": "Claimed profile found on Pinterest: https://www.pinterest.com/dankquillius/",
+        "url": "https://www.pinterest.com/dankquillius/"
+      }
+    ],
+    "raw_indicators": {
+      "username": [
+        "dankquillius"
       ],
-      "upi": [
-        "error-lite@duckduckgo"
-      ]
+      "email": [],
+      "domain": [],
+      "phone": [],
+      "ip": [],
+      "upi": [],
+      "crypto": []
+    }
+  },
+  {
+    "id": "case-00001",
+    "created_at": "2026-06-10T20:17:38.955899+00:00",
+    "indicator_type": "Username",
+    "indicator_value": "rawlineracing",
+    "scammer_alias": "username::f04b5a2737",
+    "associated_email": null,
+    "confidence_score": 0.0066928509242848554,
+    "is_linked": false,
+    "observation_state": "unresolved",
+    "source_reliability": 0.0,
+    "public_sources": {},
+    "source_hits": [],
+    "collector_hits": [],
+    "raw_indicators": {
+      "username": [],
+      "email": [],
+      "domain": [],
+      "phone": [],
+      "ip": [],
+      "upi": [],
+      "crypto": []
     }
   }
 ]

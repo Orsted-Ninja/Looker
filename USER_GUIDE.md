@@ -49,6 +49,45 @@ http://localhost:8000/
 - `MODEL_PATH`
 - `CASE_STORE_PATH`
 - `AUDIT_LOG_PATH`
+- `USERNAME_SOURCE_BUNDLE_PATH`
+
+## Username Bundle Format
+
+The username collector expects a JSON array at `USERNAME_SOURCE_BUNDLE_PATH`.
+It returns only rows whose `username`, `query`, or `value` field matches the username you submit in the UI/API.
+
+Each item should follow this shape:
+
+```json
+[
+  {
+    "site": "GitHub",
+    "url": "https://github.com/example",
+    "status": "claimed",
+    "evidence": "Profile page exists and matches the username",
+    "confidence": 0.93,
+    "source": "whatsmyname"
+  }
+]
+```
+
+Field meaning:
+
+- `site`: service or platform name
+- `url`: profile or result URL
+- `status`: your collector verdict, such as `claimed`, `available`, `taken`, or `unknown`
+- `evidence`: short human-readable note
+- `confidence`: optional score from `0.0` to `1.0`
+- `source`: collector name or upstream tool
+- `username` or `query` or `value`: the username this row belongs to
+
+Where raw data goes:
+
+- The collector bundle is read from `USERNAME_SOURCE_BUNDLE_PATH`
+- The query you pass is the username string in `indicator_value`
+- The normalized result is returned as `collector_hits` and `source_hits`
+- The case ledger stores both `source_hits` and `collector_hits`
+- Audit logs keep the investigation event, not the full bundle payload
 
 ## Typical Workflow
 
